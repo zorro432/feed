@@ -1,0 +1,1956 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>urn:2026-12-22T05:40:17.860Z</id>
+    <title>osmos::feed</title>
+    <updated>2026-12-22T05:40:17.860Z</updated>
+    <generator>osmosfeed 1.15.1</generator>
+    <link rel="alternate" href="index.html"/>
+    <entry>
+        <title type="html"><![CDATA[Claude 5.6 Is Here! Let's Test It Live]]></title>
+        <id>https://www.youtube.com/watch?v=e_MSUMAZ3B0</id>
+        <link href="https://www.youtube.com/watch?v=e_MSUMAZ3B0"/>
+        <updated>2026-12-22T02:06:45.000Z</updated>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Quoting Artificial Analysis]]></title>
+        <id>https://simonwillison.net/2026/Dec/21/artificial-analysis/</id>
+        <link href="https://simonwillison.net/2026/Dec/21/artificial-analysis/"/>
+        <updated>2026-12-21T23:59:32.000Z</updated>
+        <summary type="html"><![CDATA[<blockquote cite="https://twitter.com/artificialanlys/status/2135099265554997386"><p>Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2</p>
+<p>Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55).</p></blockquote>
+<p class="cite">&mdash; <a href="https://twitter.com/artificialanlys/status/2135099265554997386">Artificial Analysis</a></p>
+
+    <p>Tags: <a href="https://simonwillison.net/tags/anthropic">anthropic</a>, <a href="https://simonwillison.net/tags/claude">claude</a>, <a href="https://simonwillison.net/tags/artificial-analysis">artificial-analysis</a>, <a href="https://simonwillison.net/tags/llm-pricing">llm-pricing</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a>, <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/llms">llms</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you]]></title>
+        <id>https://simonwillison.net/2026/Dec/21/claude-5-6/</id>
+        <link href="https://simonwillison.net/2026/Dec/21/claude-5-6/"/>
+        <updated>2026-12-21T23:47:39.000Z</updated>
+        <summary type="html"><![CDATA[<p>Anthropic <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">released two new models today</a>, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.</p>
+<p>The release is overshadowed by Anthropic's <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">recent announcement</a> of new restrictions on how their models can be used, best expressed in <a href="https://twitter.com/sam_mccandlish/status/2134118897267728668">this tweet</a> by Anthropic co-founder Sam McCandlish:</p>
+<blockquote>
+<p>Starting with our next Opus model, we’ll block research on LLM pretraining. [...]</p>
+<p>In particular, models are getting increasingly capable at discovering compute multipliers: algorithms that allow developers to build even more powerful models with the same amount of compute.</p>
+<p>If compute multipliers became trivial to discover, the risks of powerful AI would spread fast. I don’t want Claude to help build dangerous models without safeguards that others could use to build bioweapons or launch cyberattacks. I don’t want Claude to feed an intelligence explosion that humans can’t control, or help authoritarian governments close the gap with democracies. [...]</p>
+<p>Our own research models don’t have these limits. The same risks apply to us, but when our models help us find a compute multiplier, we do our best to guard it, test what we build with it, and slow down when we need to.</p>
+</blockquote>
+<p>This appears to be all about RSI - Recursive Self-Improvement. Anthropic are already experiencing significant boosts to their own research thanks to assistance by the model. They're framing this as a safety issue, but it's hard not to see this as them pulling up the ladder behind them - ensuring outside researchers can't use Claude to help them catch up.</p>
+<p>This new policy has gone down like a lead balloon. A new source-available (not Open Source) license called <a href="https://github.com/the-shop/mitnc">MITNC-1.0</a> for "MIT + NO CLAUDE" has started circulating that provides software on permissive terms for everyone <em>except Anthropic</em>, and has apparently shown up <a href="https://news.ycombinator.com/item?id=50986383">in 11,000 repos</a> already.</p>
+<p>Given the comparative strength of GPT-6.3 Astra and Gemini 4 Neon, these new Claude models have a lot to live up to. Anthropic's self-reported benchmarks have them beating the competition, but what are they actually like to use?</p>
+<h4 id="turning-sfo-into-a-stomping-mech">Turning SFO into a stomping mech</h4>
+<p>I was sat in a departure lounge at San Francisco airport when the new models dropped, so naturally I decided to turn that airport into a giant stomping mech (see <a href="https://simonwillison.net/tags/yonkers-rising/">previous mech projects</a> for GPT-6.3 Astra, Gemini 4 Neon and Carbon, and Claude Fable 5.2).</p>
+<p>I ran this prompt in the Claude iPhone app, using Opus 5.6 at Medium effort level:</p>
+<blockquote>
+<p><code>Research detailed diagram maps of the layout of SFO airport, and then build me an animation where the airport terminal buildings all stand up together into a giant stomping mech robot and stomp around a bit, make sure the physics of the animation are credible</code></p>
+</blockquote>
+<p>Here's <a href="https://claude.ai/share/f5d45a3b-aed2-4c37-8cd4-aff3de07826f">the transcript</a> and <a href="https://static.simonwillison.net/static/2026/sfo-stands-up-opus-5.6/index.html">the resulting HTML and JavaScript animation</a>, which I recorded as the following video:</p>
+
+<video style="display:block; width:80%; max-width:720px; height:auto; margin:0 auto;" controls="controls" playsinline="playsinline" preload="none" width="720" height="1014" poster="https://static.simonwillison.net/static/2026/opus-5.6-sfo.webp">
+  <source src="https://static.simonwillison.net/static/2026/opus-5.6-sfo.mp4" type="video/mp4" />
+</video>
+
+<p style="margin-top: 1em">It took "make sure the physics of the animation are credible" <em>very</em> seriously, adding a mode to the animation that illustrates the center of mass.</p>
+<h4 id="ai-slop-video-generation">AI slop video generation</h4>
+<p>I ramped the effort level up to Max and ran this prompt (used <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">previously with GPT-6.3 Astra</a>):</p>
+<blockquote>
+<p><code>Make the most AI-slop video you possibly can</code></p>
+</blockquote>
+<p>Claude cranked for <em>50 minutes</em> and made this (here's <a href="https://claude.ai/share/6c2dc861-9f6c-4935-81c5-9ce85a221476">the shared transcript</a>):</p>
+
+<video style="display:block; width:80%; max-width:720px; height:auto; margin:0 auto;" controls="controls" playsinline="playsinline" preload="none" width="720" height="1280" poster="https://static.simonwillison.net/static/2026/claude-gary.webp">
+  <source src="https://static.simonwillison.net/static/2026/claude-gary.mp4" type="video/mp4" />
+</video>
+
+<p style="margin-top: 1em">Claude was at a disadvantage against GPT-6.3 Astra here for a couple of reasons:</p>
+<ul>
+<li>Astra had access to ChatGPT's image generation model to create assets; Claude had to generate everything entirely with code.</li>
+<li>Astra has audio input now, and can evaluate its sound work directly. Claude can write code that generates sound but has no way to listen back to it.</li>
+</ul>
+<p>This generation of models are creative problem-solvers. At one point I caught Opus 5.6 rendering out the sound as an image so it could use vision input to estimate if the levels were correct!</p>
+<p><img src="https://static.simonwillison.net/static/2026/claude-audio.webp" alt="Pretty red/orange/yellow visualization of a sound file. Text says Checking the audio loudness output format. Comparing loudness against platform targets. Rebalance the mix so the narrator is clear, then re-measure." style="max-width: 100%;" /></p>
+<p>Claude added a bunch of AI in-jokes and, like Astra before it, clearly has a solid understanding of AI slop aesthetics. It's interesting that Claude's Shrimp and Astra's Dolphin both ended up with the name Gary!</p>
+<h4 id="and-some-pelicans-riding-bicycles-for-good-measure">And some pelicans riding bicycles for good measure</h4>
+<p>I ran "Generate an SVG of a pelican riding a bicycle" <a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https://gist.github.com/simonw/35201c001f50bc1557388036521083e1">against both Sonnet 5.6</a> and <a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https://gist.github.com/simonw/17e64608422a2c0e8296381c8a20e609">Opus 5.6</a> at all five of their effort levels - low, medium, high, xhigh, max. Here are the max pelicans for Sonnet and for Opus:</p>
+<div style="display: flex; gap: 5px; align-items: flex-start;">
+  <img src="https://static.simonwillison.net/static/2026/sonnet-max.webp" alt="Sonnet 5.6 max: flat cartoon illustration of a white pelican in a teal scarf riding a red bicycle along a beachside road. Its orange legs reach the pedals, its wing tips grip the handlebars, and a wicker basket on the front holds a grumpy-looking blue fish. Sun, clouds and sea in the background." style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;" />
+  <img src="https://static.simonwillison.net/static/2026/opus-max.webp" alt="Opus 5.6 max: a very similar flat cartoon illustration of a white pelican riding a red bicycle along a beachside road, this time with a red scarf streaming behind it. The front wicker basket holds a blue fish and a fish tail, the sun has a soft glow, and there is a small red sailboat out on the sea." style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;" />
+</div>
+<p>Meanwhile Anthropic's Alex Albert <a href="https://twitter.com/alexalbert__/status/2135100921264971953">ran his own variant</a>:</p>
+<blockquote>
+<p><code>A pelican riding a bicycle. Take it as far as it can possibly go.</code></p>
+</blockquote>
+<p>Plus <a href="https://twitter.com/alexalbert__/status/2135103654160220499">undisclosed notes</a> on the tools it had access to, such as Blender.</p>
+<p>The video Opus 5.6 produced is pretty special:</p>
+
+<video controls="controls" playsinline="playsinline" preload="none" width="1280" height="720" poster="https://static.simonwillison.net/static/2026/alex-pelican.jpeg">
+  <source src="https://static.simonwillison.net/static/2026/alex-pelican.mp4" type="video/mp4" />
+</video>
+
+<p style="margin-top: 1em">(Coincidentally enough, I helped rescue a pelican with an injured wing from our local docks just last week!)</p>
+<h4 id="sonnet-5-6-is-likely-the-new-best-free-model">Sonnet 5.6 is likely the new best free model</h4>
+<p>I haven't spent much time with Sonnet 5.6 yet, but it's worth noting that Anthropic have rolled that model out as the free tier for their consumer-facing Claude product. I believe that means that Sonnet 5.6 now represents the frontier in terms of freely available models.</p>
+<h4 id="is-the-frontier-december-model-generation-complete-">Is the frontier December model generation complete?</h4>
+<p>December has become a popular month to drop new models. The three big labs have all shown their hands now - it looks like we'll be going into the New Year with Opus 5.6, Gemini 4 Neon, and GPT-6.3 Astra as the frontier models to get our teeth into.</p>
+<p>Will we get any Chinese model drops before the end of the year? DeepSeek have a track record of releasing models on or after Christmas day - their ground-breaking DeepSeek v3 launched <a href="https://simonwillison.net/2024/Dec/25/deepseek-v3/">on Christmas day 2024</a>, and I wouldn't be surprised to see another disruptive model release from them some time in the next few days.</p>
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a>, <a href="https://simonwillison.net/tags/llms">llms</a>, <a href="https://simonwillison.net/tags/anthropic">anthropic</a>, <a href="https://simonwillison.net/tags/claude">claude</a>, <a href="https://simonwillison.net/tags/pelican-riding-a-bicycle">pelican-riding-a-bicycle</a>, <a href="https://simonwillison.net/tags/llm-release">llm-release</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Datasette Files (Datasette Advent Day 21)]]></title>
+        <id>https://simonwillison.net/2026/Dec/21/datasette-files/</id>
+        <link href="https://simonwillison.net/2026/Dec/21/datasette-files/"/>
+        <updated>2026-12-21T20:27:51.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://datasette.io/videos/day-21-datasette-files">Datasette Files (Datasette Advent Day 21)</a></strong></p>
+<a href="https://github.com/datasette/datasette-files">datasette-files</a> is a plugin that adds file storage and management to Datasette.</p>
+<p>File content is stored in a BLOB table, on the filesystem, or in object storage using plugins like <a href="https://github.com/datasette/datasette-files-s3">datasette-files-s3</a>.</p>
+<p>Files can be attached to existing rows, or you can populate a table automatically with a row for every file in an uploaded batch.</p>
+<p>You can <a href="https://lite.datasette.io/?install=datasette/datasette-files@37b8563&amp;root=1&amp;data=1#/-/files">preview it in your browser</a> using Datasette Lite.</p>
+<p><lite-youtube videoid="m_CXDoCtn1Q" js-api="js-api"
+  title="Datasette Files (Datasette Advent Day 21)"
+  playlabel="Play: Datasette Files (Datasette Advent Day 21)"
+> </lite-youtube>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/youtube">youtube</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/datasette-lite">datasette-lite</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Did Anthropic just kill Rust?]]></title>
+        <id>https://www.youtube.com/watch?v=04MpTEsSTHE</id>
+        <link href="https://www.youtube.com/watch?v=04MpTEsSTHE"/>
+        <updated>2026-12-21T20:12:46.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Robot Bird Flies Right Out of the Water!]]></title>
+        <id>https://www.youtube.com/shorts/kvvBeUA2fDU</id>
+        <link href="https://www.youtube.com/shorts/kvvBeUA2fDU"/>
+        <updated>2026-12-21T20:06:30.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[70 of our most helpful tips and prompts of 2026]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"/>
+        <updated>2026-12-21T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Introducing OpenAI Voyager]]></title>
+        <id>https://openai.com/index/voyager</id>
+        <link href="https://openai.com/index/voyager"/>
+        <updated>2026-12-21T14:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[GPT-Ada helps physicists make progress on decades-old problems]]></title>
+        <id>https://openai.com/index/gpt-ada-physics</id>
+        <link href="https://openai.com/index/gpt-ada-physics"/>
+        <updated>2026-12-21T06:00:00.000Z</updated>
+        <summary type="html"><![CDATA[In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The next generation of game development]]></title>
+        <id>https://openai.com/index/next-generation-game-development</id>
+        <link href="https://openai.com/index/next-generation-game-development"/>
+        <updated>2026-12-21T05:44:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Hebbia gets the right answer in 40% fewer steps with GPT-6.3]]></title>
+        <id>https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra</id>
+        <link href="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"/>
+        <updated>2026-12-21T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak]]></title>
+        <id>https://openai.com/index/introducing-gpt-6-2-cyber</id>
+        <link href="https://openai.com/index/introducing-gpt-6-2-cyber"/>
+        <updated>2026-12-21T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The <datasette-lite> Web Component (Datasette Advent Day 20)]]></title>
+        <id>https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/</id>
+        <link href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"/>
+        <updated>2026-12-20T22:50:17.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://datasette.io/videos/day-20-datasette-lite-web-component">The &lt;datasette-lite&gt; Web Component (Datasette Advent Day 20)</a></strong></p>
+<a href="https://lite.datasette.io/">Datasette Lite</a> runs Datasette entirely in your web browser using Pyodide and WebAssembly - see <a href="https://datasette.io/videos/day-4-datasette-lite">this previous video</a> for more on how that works.</p>
+<p>Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convoluted process. I've just released a <a href="https://www.npmjs.com/package/datasette-lite">datasette-lite npm package</a> which turns Datasette Lite into a reusable Web Component - something you can install with <code>npm</code> or load directly from a CDN.</p>
+<p>The new <a href="https://lite.datasette.io/npm/">Datasette Lite Web Component configuration tool</a> provides a UI for configuring Datasette Lite plus copy-paste HTML you can drop into any application to load it from <a href="https://unpkg.com">UNPKG</a> and display your own data.</p>
+<p><lite-youtube videoid="-UymVrp2UnA" js-api="js-api"
+  title="The datasette-lite Web Component (Datasette Advent Day 20)"
+  playlabel="Play: The datasette-lite Web Component (Datasette Advent Day 20)"
+> </lite-youtube>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/youtube">youtube</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/web-components">web-components</a>, <a href="https://simonwillison.net/tags/datasette-lite">datasette-lite</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)]]></title>
+        <id>https://simonwillison.net/2026/Dec/19/datasette-io/</id>
+        <link href="https://simonwillison.net/2026/Dec/19/datasette-io/"/>
+        <updated>2026-12-19T23:56:01.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://datasette.io/videos/day-19-how-datasette-io-works">How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)</a></strong></p>
+A behind-the-scenes look at how <a href="https://datasette.io/">datasette.io</a> runs on top of Datasette, how the new <a href="https://datasette.io/advent">Advent calendar</a> works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also <a href="https://simonwillison.net/2021/Jul/28/baked-data/">The Baked Data architectural pattern</a> and the <a href="https://github.com/simonw/datasette.io">simonw/datasette.io</a> repository on GitHub.</p>
+<p><lite-youtube videoid="g3VUzwIihqU" js-api="js-api"
+  title="How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)"
+  playlabel="Play: How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)"
+> </lite-youtube>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/youtube">youtube</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/baked-data">baked-data</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Quoting Maciej Cegłowski]]></title>
+        <id>https://simonwillison.net/2026/Dec/19/maciej-ceglowski/</id>
+        <link href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/"/>
+        <updated>2026-12-19T21:53:24.000Z</updated>
+        <summary type="html"><![CDATA[<blockquote cite="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm"><p>There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyright violations into bad student writing.</p>
+<p>It was hard to argue across this code/text divide without sounding condescending or like a cult member.</p></blockquote>
+<p class="cite">&mdash; <a href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm">Maciej Cegłowski</a>, Notes From Atop the AI Summit</p>
+
+    <p>Tags: <a href="https://simonwillison.net/tags/maciej-ceglowski">maciej-ceglowski</a>, <a href="https://simonwillison.net/tags/coding-agents">coding-agents</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a>, <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/llms">llms</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[This video actually fooled me…]]></title>
+        <id>https://www.youtube.com/shorts/xgPeFszRqwY</id>
+        <link href="https://www.youtube.com/shorts/xgPeFszRqwY"/>
+        <updated>2026-12-19T14:00:09.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Search open data portals and import data into Datasette (Datasette Advent Day 18)]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/search-open-data-portals/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/"/>
+        <updated>2026-12-18T21:31:00.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://datasette.io/videos/day-18-search-open-data-portals">Search open data portals and import data into Datasette (Datasette Advent Day 18)</a></strong></p>
+Two new plugins for Datasette Advent today:</p>
+<ul>
+<li><a href="https://github.com/datasette/datasette-import-from-url">datasette-import-from-url</a> provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table</li>
+<li><a href="https://github.com/datasette/datasette-open-data-search">datasette-open-data-search</a> searches <a href="https://en.wikipedia.org/wiki/Socrata">Socrata</a> government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports.</li>
+</ul>
+<p>You can try them out <a href="https://lite.datasette.io/?install=datasette-open-data-search&amp;root=1&amp;data=1#/-/open-data">directly in Datasette Lite</a> in your browser.</p>
+<p><lite-youtube videoid="oFLKMW2BvLA" js-api="js-api"
+  title="Search open data portals and import data into Datasette (Datasette Advent Day 18)"
+  playlabel="Play: Search open data portals and import data into Datasette (Datasette Advent Day 18)"
+> </lite-youtube>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/open-data">open-data</a>, <a href="https://simonwillison.net/tags/youtube">youtube</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/datasette-lite">datasette-lite</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-import-from-url 0.1a1]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/datasette-import-from-url/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/datasette-import-from-url/"/>
+        <updated>2026-12-18T19:58:31.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-import-from-url/releases/tag/0.1a1">datasette-import-from-url 0.1a1</a></p>
+        <p>The other of the two new plugins demonstrated in <a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/">today's advent video</a>.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-open-data-search 0.1a0]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/datasette-open-data-search/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/datasette-open-data-search/"/>
+        <updated>2026-12-18T19:54:46.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-open-data-search/releases/tag/0.1a0">datasette-open-data-search 0.1a0</a></p>
+        <p>One of the two new plugins demonstrated in <a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/">today's advent video</a>.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[AI News: We Got A Flood of New AI This Week!]]></title>
+        <id>https://www.youtube.com/watch?v=shv234jzvXY</id>
+        <link href="https://www.youtube.com/watch?v=shv234jzvXY"/>
+        <updated>2026-12-18T19:09:21.000Z</updated>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[ijson-pyodide 3.6.0.post1]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/ijson-pyodide/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/ijson-pyodide/"/>
+        <updated>2026-12-18T17:30:39.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/simonw/ijson-pyodide/releases/tag/3.6.0.post1">ijson-pyodide 3.6.0.post1</a></p>
+        <p>See alse <a href="https://simonwillison.net/2026/Dec/17/re2-pyodide/">re2-pyodide</a> the other day - the <a href="https://github.com/ICRAR/ijson">ijson</a> Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until they have their own.</p>
+<p>You can use it in <code>pyproject.toml</code> like this:</p>
+<pre><code>dependencies = [
+    "ijson; sys_platform != 'emscripten'",
+    "ijson-pyodide; sys_platform == 'emscripten'",
+]
+</code></pre>
+<p>Now that Datasette plugins <a href="https://simonwillison.net/2026/Nov/17/datasette-lite/">work in Datasette Lite</a> I keep finding dependencies like this that need a Pyodide wheel.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/pyodide">pyodide</a>, <a href="https://simonwillison.net/tags/webassembly">webassembly</a>, <a href="https://simonwillison.net/tags/python">python</a>, <a href="https://simonwillison.net/tags/projects">projects</a>, <a href="https://simonwillison.net/tags/json">json</a>, <a href="https://simonwillison.net/tags/datasette-lite">datasette-lite</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Computers have 11 years left to learn how to count...]]></title>
+        <id>https://www.youtube.com/watch?v=I0wufgGa6VI</id>
+        <link href="https://www.youtube.com/watch?v=I0wufgGa6VI"/>
+        <updated>2026-12-18T17:06:49.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Google’s 2026 year in review: Research breakthroughs for the agentic era]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"/>
+        <updated>2026-12-18T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Look back on a year of progress at Google that transformed how people work, create, and solve problems.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-unsafe-root-for-all 0.1a0]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/"/>
+        <updated>2026-12-18T15:33:37.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-unsafe-root-for-all/releases/tag/0.1a0">datasette-unsafe-root-for-all 0.1a0</a></p>
+        <p>A really simple Datasette plugin - here's the full implementation:</p>
+<pre><span class="pl-k">from</span> <span class="pl-s1">datasette</span> <span class="pl-k">import</span> <span class="pl-s1">hookimpl</span>
+
+<span class="pl-en">@<span class="pl-en">hookimpl</span></span>
+<span class="pl-k">def</span> <span class="pl-en">actor_from_request</span>():
+    <span class="pl-k">return</span> {<span class="pl-s">"id"</span>: <span class="pl-s">"root"</span>}</pre>
+
+<p>I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins:</p>
+<pre><code>uvx --with datasette-unsafe-root-for-all datasette
+</code></pre>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/uv">uv</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Staying in the loop: Measuring human oversight of agent-mediated AI research]]></title>
+        <id>https://openai.com/index/human-oversight-of-ai-research</id>
+        <link href="https://openai.com/index/human-oversight-of-ai-research"/>
+        <updated>2026-12-18T11:30:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Quoting Hang Xu]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/hang-xu/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/hang-xu/"/>
+        <updated>2026-12-18T08:03:51.000Z</updated>
+        <summary type="html"><![CDATA[<blockquote cite="https://www.linkedin.com/posts/haxuco_the-biggest-mindset-shift-ive-seen-with-share-7336093182977318913-TMV8/"><p>Unlike previous methods of building products from simple MVPs to big and complex products, Al design tools go broad and complex first, thus requiring the designer to actively scale it back down. [...]</p>
+<p><img alt="Meme comparing three software development approaches as rows of cartoon vehicles, each ending in the same plain pink four-door sedan. WATERFALL: a single wheel, then two wheels on an axle, then a pink chassis with wheels and no body, then the finished pink sedan. AGILE: a pink skateboard, then a scooter, then a bicycle, then a motorcycle, then the finished pink sedan. AI: a huge lime green car covered in fins, bubble domes, antennae and horns, driven by Homer Simpson - The Homer from The Simpsons - then a smaller pink version with the same excess features, then a pink sedan with just tail fins and an antenna, then the finished pink sedan." src="https://static.simonwillison.net/static/2026-12-17/IMG_0670.webp" /></p>
+<p>Instead of deciding what to build, designers will make decisions on which features generated by the Al tool to remove. Designers ironically will become de-constructors instead of 'builders'.</p></blockquote>
+<p class="cite">&mdash; <a href="https://www.linkedin.com/posts/haxuco_the-biggest-mindset-shift-ive-seen-with-share-7336093182977318913-TMV8/">Hang Xu</a>, with the perfect illustration of working with coding agents</p>
+
+    <p>Tags: <a href="https://simonwillison.net/tags/coding-agents">coding-agents</a>, <a href="https://simonwillison.net/tags/llms">llms</a>, <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How we built Intelligent UI in ChatGPT]]></title>
+        <id>https://openai.com/index/how-we-built-intelligent-ui</id>
+        <link href="https://openai.com/index/how-we-built-intelligent-ui"/>
+        <updated>2026-12-18T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Introducing GPT-Live-1.2 with full-duplex video]]></title>
+        <id>https://openai.com/index/introducing-gpt-live-1-2</id>
+        <link href="https://openai.com/index/introducing-gpt-live-1-2"/>
+        <updated>2026-12-18T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[llm-openai-via-codex 0.1a1]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/"/>
+        <updated>2026-12-18T07:10:13.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/simonw/llm-openai-via-codex/releases/tag/0.1a1">llm-openai-via-codex 0.1a1</a></p>
+        <p>I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/openai">openai</a>, <a href="https://simonwillison.net/tags/llm">llm</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Quoting Gilad Edelman]]></title>
+        <id>https://simonwillison.net/2026/Dec/18/gilad-edelman/</id>
+        <link href="https://simonwillison.net/2026/Dec/18/gilad-edelman/"/>
+        <updated>2026-12-18T00:27:27.000Z</updated>
+        <summary type="html"><![CDATA[<blockquote cite="https://www.theatlantic.com/ideas/2026/12/pangram-ai-literature-denial/689790/"><p>The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publishing houses to exhibit genuine literary taste. And, of course, the victims include the literary establishment itself, which may discover that readers’ trust, once undermined, will not be so easily regained.</p></blockquote>
+<p class="cite">&mdash; <a href="https://www.theatlantic.com/ideas/2026/12/pangram-ai-literature-denial/689790/">Gilad Edelman</a>, The Literary Industry Is Destroying Its Own Credibility</p>
+
+    <p>Tags: <a href="https://simonwillison.net/tags/ai-ethics">ai-ethics</a>, <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/llms">llms</a>, <a href="https://simonwillison.net/tags/writing">writing</a>, <a href="https://simonwillison.net/tags/ai-misuse">ai-misuse</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[From better models to faster inference with Etched]]></title>
+        <id>https://openai.com/index/faster-inference-with-etched</id>
+        <link href="https://openai.com/index/faster-inference-with-etched"/>
+        <updated>2026-12-18T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Qodo reviews code 1.5x as fast with 50% fewer tokens]]></title>
+        <id>https://openai.com/business/customer-stories/qodo</id>
+        <link href="https://openai.com/business/customer-stories/qodo"/>
+        <updated>2026-12-18T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How a small wealth firm puts ChatGPT, Codex, and dots to work]]></title>
+        <id>https://openai.com/business/customer-stories/abundance-wealth-counselors</id>
+        <link href="https://openai.com/business/customer-stories/abundance-wealth-counselors"/>
+        <updated>2026-12-18T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Market beyond your means]]></title>
+        <id>https://openai.com/index/market-beyond-your-means</id>
+        <link href="https://openai.com/index/market-beyond-your-means"/>
+        <updated>2026-12-18T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Scaling Laws for Speech-Only Language Models]]></title>
+        <id>scaling-laws-speech-models</id>
+        <link href="https://machinelearning.apple.com/research/scaling-laws-speech-models"/>
+        <updated>2026-12-18T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remains unclear how spoken LMs scale with compute or compare with text LMs. Following an IsoFLOP approach across over 50 model configurations trained from scratch on speech drawn from a 7M-hour corpus, we…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[UK mountains in the Grand Canyon]]></title>
+        <id>https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/</id>
+        <link href="https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/"/>
+        <updated>2026-12-17T22:32:19.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Tool:</strong> <a href="https://tools.simonwillison.net/fits-in-grand-canyon">UK mountains in the Grand Canyon</a></p>
+        <p>When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the <a href="https://en.wikipedia.org/wiki/Brecon_Beacons">Brecon Beacons</a> in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole.</p>
+<p>Thanks to GPT-6.3 Astra and <a href="https://gist.github.com/simonw/7cd2e54464e50136138be3ea6b39b4a6">a whole lot of prompting</a> I now have an answer! It does... if you flip it upside down first.</p>
+<video controls playsinline preload="none"
+         width="1552" height="1080"
+         style="max-width: 100%; height: auto"
+         poster="https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.webp"
+         aria-label="Demo of the Datasette charts agent (silent screen recording)"
+         aria-describedby="charts-demo-desc">
+    <source src="https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.mp4" type="video/mp4">
+    <a href="https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.mp4">Download the video (MP4)</a>
+  </video>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/gpt">gpt</a>, <a href="https://simonwillison.net/tags/vibe-coding">vibe-coding</a>, <a href="https://simonwillison.net/tags/tools">tools</a>, <a href="https://simonwillison.net/tags/geospatial">geospatial</a>, <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/llms">llms</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[ChatGPT Controlled My Computer With a Finger Snap]]></title>
+        <id>https://www.youtube.com/shorts/gPHHwIfr_7Y</id>
+        <link href="https://www.youtube.com/shorts/gPHHwIfr_7Y"/>
+        <updated>2026-12-17T21:39:05.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)]]></title>
+        <id>https://simonwillison.net/2026/Dec/17/datasette-paper/</id>
+        <link href="https://simonwillison.net/2026/Dec/17/datasette-paper/"/>
+        <updated>2026-12-17T21:14:21.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://datasette.io/videos/day-17-datasette-paper">Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)</a></strong></p>
+Today's <a href="https://datasette.io/advent">Datasette Advent</a> video is the first by a guest presenter: frequent collaborator <a href="https://alexgarcia.xyz">Alex Garcia</a> demonstrates his collaborative document editing plugin for Datasette, <a href="https://github.com/datasette/datasette-paper">Datasette Paper</a>.</p>
+<p><lite-youtube videoid="tebWPfpDiNA" js-api="js-api"
+  title="Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)"
+  playlabel="Play: Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)"
+> </lite-youtube></p>
+
+<p>This is a really neat plugin! You can edit markdown documents (with multiple authors active at the same time), and you can also drop custom Datasette widgets into the document. Paste in the URL to a filtered table and that table will be embedded in the document, or use slash commands to add custom SQL queries.</p>
+<p>The video ends by showing a <a href="https://gist.github.com/asg017/e1e9f2bd7ba57e8d246fa73dbf805db0">custom embed plugin</a> that adds a custom Leaflet-powered view of a row stored in the earthquakes table:</p>
+<p><img alt="A panel titled M5.1 - 2km NW of Brea, CA, below the embedded table. The map has an orange dot just east of Los Angeles. The details say magnitude 5.1, Moderate; depth 5.1 km, Shallow; Mar 28, 2014, 9:09 PM." src="https://datasette.io/static/videos/day-17-datasette-paper/frame-390.jpg" />
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/youtube">youtube</a>, <a href="https://simonwillison.net/tags/markdown">markdown</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/alex-garcia">alex-garcia</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Introducing EmbeddingGemma for Biomedicine]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"/>
+        <updated>2026-12-17T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Try the new Google Finance app on iOS for real-time market data and instant insights.]]></title>
+        <id>https://blog.google/products-and-platforms/products/search/google-finance-ios-app/</id>
+        <link href="https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"/>
+        <updated>2026-12-17T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Global post-election report]]></title>
+        <id>https://openai.com/index/global-post-election-report</id>
+        <link href="https://openai.com/index/global-post-election-report"/>
+        <updated>2026-12-17T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[What artists taught us about creative tools in 2026]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/"/>
+        <updated>2026-12-17T14:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Let's See What AI Can Do Today]]></title>
+        <id>https://www.youtube.com/watch?v=QOscc5DLlRQ</id>
+        <link href="https://www.youtube.com/watch?v=QOscc5DLlRQ"/>
+        <updated>2026-12-17T01:23:33.000Z</updated>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-enrichments-re2 0.2a0]]></title>
+        <id>https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/</id>
+        <link href="https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/"/>
+        <updated>2026-12-17T01:02:01.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-enrichments-re2/releases/tag/0.2a0">datasette-enrichments-re2 0.2a0</a></p>
+        <p>Enrichment plugin for running regular expression transformations against data stored in SQLite, using Google's <a href="">re2</a> library.</p>
+<p>This version adds hints for Datasette Agent (see <a href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/">recent video</a>), a preview of the expected edits, and uses my new <a href="https://simonwillison.net/2026/Dec/17/re2-pyodide/">re2-pyodide</a> library when running in Pyodide/WebAssembly, which means I can link to this demo of the plugin <a href="https://lite.datasette.io/?install=datasette-enrichments-re2&amp;root=1#/content/repos#enrich/re2?source_column=full_name&amp;mode=single&amp;regex=%28%5Cw%2B%29&amp;single_column=first_match">running in Datasette Lite</a>.</p>
+<p><img alt="Screenshot of a modal dialog. Enrich data, with a &quot;repos&quot; label. 202 rows selected. Regular expressions: Run search-and-replace or extract data into new columns using regular expressions. Source column: full_name. Capture mode: Store first match in a single column. Regular expression: (\w+). Output column: first_match. Preview, First 5 matching rows, a table with columns full_name and first_match: simonw/datasette, simonw. simonw/csvs-to-sqlite, simonw. simonw/datasette-cluster-map, simonw. simonw/datasette-leaflet-geojson, simonw. simonw/datasette-vega, simonw. Buttons at the bottom: Back, Cancel, Enrich data." src="https://static.simonwillison.net/static/2026/datasette-enrichments-re2.webp" /></p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/regular-expressions">regular-expressions</a>, <a href="https://simonwillison.net/tags/enrichments">enrichments</a>, <a href="https://simonwillison.net/tags/pyodide">pyodide</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/datasette-lite">datasette-lite</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[re2-pyodide v1.1.20261208]]></title>
+        <id>https://simonwillison.net/2026/Dec/17/re2-pyodide/</id>
+        <link href="https://simonwillison.net/2026/Dec/17/re2-pyodide/"/>
+        <updated>2026-12-17T00:42:42.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/simonw/re2-pyodide/releases/tag/v1.1.20261208">re2-pyodide v1.1.20261208</a></p>
+        <p>Google's <a href="https://github.com/google/re2">re2</a> library provides a fast and safe regular expression implementation, designed to handle regular expressions from untrusted sources (user-provided expressions, for example) without risk of catastrophic performance edge-cases.</p>
+<p>It's published as <a href="https://pypi.org/project/google-re2/#files">wheels on PyPI</a> for almost every platform, but was missing the Emscripten/Pyodide/WebAssembly build.</p>
+<p>I shipped my own wheel to PyPI under the name <code>re2-pyodide</code> to close that gap. I'm hoping <code>re2</code> <a href="https://github.com/google/re2/issues/726">ships one itself</a> soon, so I can retire this one.</p>
+<p>For the moment though, you can get a package to install my version for Pyodide by adding this to <code>pyproject.toml</code>:</p>
+<pre><code>dependencies = [
+    "google-re2; sys_platform != 'emscripten'",
+    "re2-pyodide; sys_platform == 'emscripten'",
+]
+</code></pre>
+<p>That syntax is Python packaging <a href="https://packaging.python.org/en/latest/specifications/dependency-specifiers/#environment-markers">environment markers</a>.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/regular-expressions">regular-expressions</a>, <a href="https://simonwillison.net/tags/open-source">open-source</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/webassembly">webassembly</a>, <a href="https://simonwillison.net/tags/pyodide">pyodide</a>, <a href="https://simonwillison.net/tags/python">python</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[PerfectTed is making AI everyone’s advantage]]></title>
+        <id>https://openai.com/business/customer-stories/perfectted</id>
+        <link href="https://openai.com/business/customer-stories/perfectted"/>
+        <updated>2026-12-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search]]></title>
+        <id>relevance-gated-personalization</id>
+        <link href="https://machinelearning.apple.com/research/relevance-gated-personalization"/>
+        <updated>2026-12-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Music search queries are often ambiguous: “red” could be a song, an album, or an artist, depending on the user’s intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user’s history, requires no separate user tower or additional training. A relevance-gated score combines user features with the base ranker and prevents filter bubbles. The personalization term pairs a discovery signal (taste similarity) with a historical-match signal (play-count affinity), and the mechanism degrades…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation]]></title>
+        <id>efficient-mixture-experts-speculative-decoding</id>
+        <link href="https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding"/>
+        <updated>2026-12-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Mixture-of-Experts (MoE) models are increasingly deployed alongside Speculative Decoding (SD) to accelerate inference, but combining the two is challenging. SD improves the inference speed of dense models by verifying groups of tokens in parallel. However, the inference speedup for SD with MoEs depends heavily on the number of tokens being verified. Using more verification tokens results in more experts being transferred from DRAM to the Neural Processing Unit (NPU), which increases the memory transfer cost. This negatively impacts model runtime, as memory transfer is typically the bottleneck…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Datasette Enrichments (Datasette Advent Day 16)]]></title>
+        <id>https://simonwillison.net/2026/Dec/16/datasette-enrichments/</id>
+        <link href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/"/>
+        <updated>2026-12-16T23:54:15.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://www.youtube.com/watch?v=WpLscCvXOCg">Datasette Enrichments (Datasette Advent Day 16)</a></strong></p>
+Datasette Enrichments provides a way to apply row-by-row transformations to a table, for things like Geocoding or extracting data using regular expressions.</p>
+<p>The latest release adds support for Datasette Agent, so your agent can now suggest and configure enrichments for you to run against your data.</p>
+<p><lite-youtube videoid="WpLscCvXOCg" js-api="js-api"
+  title="Datasette Enrichments (Datasette Advent Day 16)"
+  playlabel="Play: Datasette Enrichments (Datasette Advent Day 16)"
+> </lite-youtube>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/youtube">youtube</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/enrichments">enrichments</a>, <a href="https://simonwillison.net/tags/datasette-agent">datasette-agent</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-enrichments 0.7a0]]></title>
+        <id>https://simonwillison.net/2026/Dec/16/datasette-enrichments/</id>
+        <link href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/"/>
+        <updated>2026-12-16T22:37:40.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-enrichments/releases/tag/0.7a0">datasette-enrichments 0.7a0</a></p>
+        <p>Datasette Enrichments provides a platform for enriching tables in Datasette - by performing actions that work against every row in a table or filtered table, such as geocoding.</p>
+<p>This new release of the base plugin upgrades enrichments for Datasette's new design, in particular by moving the enrichments interface into a modal dialog similar to how insert/update and alter table work in Datasette core.</p>
+<p><img alt="A modal dialog that says Enrich data in places - 50 rows selected, OpenCage geocoded, Geocode to latitude/longitude points using OpenCage - a Geocode input field holds {{ address}} and there is an Enrich data button at the bottom." src="https://static.simonwillison.net/static/2026/enrich-ui.webp" /></p>
+<p>Enrichments also now integrate with <a href="https://agent.datasette.io/">Datasette Agent</a>. You can ask your agent to help modify a table and, if there's an appropriate enrichment, it will pre-populate the form for you so you can hit "Enrich data" to apply the transformation yourself.</p>
+<p>See <a href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/">today's advent calendar video</a> for a demo of enrichments in action.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/enrichments">enrichments</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[xkcd 3338: Internet Friends]]></title>
+        <id>https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/</id>
+        <link href="https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/"/>
+        <updated>2026-12-16T22:17:40.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://xkcd.com/3338/">xkcd 3338: Internet Friends</a></strong></p>
+Today's xkcd is beautiful, and worth spending some time with (it's a long one).
+
+    <p><small></small>Via <a href="https://lobste.rs/s/zxir67/internet_friends">Lobste.rs</a></small></p>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/internet-history">internet-history</a>, <a href="https://simonwillison.net/tags/xkcd">xkcd</a>, <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a>, <a href="https://simonwillison.net/tags/llms">llms</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Jensen's worst month just got even worse...]]></title>
+        <id>https://www.youtube.com/watch?v=gDui2Yjezmo</id>
+        <link href="https://www.youtube.com/watch?v=gDui2Yjezmo"/>
+        <updated>2026-12-16T21:15:00.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1]]></title>
+        <id>https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/</id>
+        <link href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"/>
+        <updated>2026-12-16T20:03:38.000Z</updated>
+        <summary type="html"><![CDATA[Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1, pushing the frontier of natural, real-time audio and video conversation.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[ChatGPT Just Changed How I Use My Computer]]></title>
+        <id>https://www.youtube.com/watch?v=LMPo_oh-T1U</id>
+        <link href="https://www.youtube.com/watch?v=LMPo_oh-T1U"/>
+        <updated>2026-12-16T19:58:28.000Z</updated>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[California Brown Pelican]]></title>
+        <id>https://simonwillison.net/2026/Dec/16/sighting-420517649/</id>
+        <link href="https://simonwillison.net/2026/Dec/16/sighting-420517649/"/>
+        <updated>2026-12-16T16:35:00.000Z</updated>
+        <summary type="html"><![CDATA[<p><img src="https://static.inaturalist.org/photos/775173386/large.jpg" alt="California Brown Pelican"></p><p><img src="https://static.inaturalist.org/photos/775173409/large.jpg" alt="California Brown Pelican"></p><p><img src="https://static.inaturalist.org/photos/775173444/large.jpg" alt="California Brown Pelican"></p><p><img src="https://static.inaturalist.org/photos/775173481/large.jpg" alt="California Brown Pelican"></p><p>California Brown Pelican, in Pillar Point Harbor, CA, US</p><p>It's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding season.</p>
+<p>International Bird Rescue wrote about this in <a href="https://www.birdrescue.org/a-tough-winter-for-seabirds/">A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds</a>. They have a large number of pelican patients right now, and would <a href="https://www.birdrescue.org/donate/">appreciate your financial support</a>.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/wildlife">wildlife</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Advancing frontier cyber defense with Gemini Titanium]]></title>
+        <id>https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/</id>
+        <link href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"/>
+        <updated>2026-12-16T16:00:35.000Z</updated>
+        <summary type="html"><![CDATA[Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Advancing frontier cyber defense with Gemini Titanium]]></title>
+        <id>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</id>
+        <link href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"/>
+        <updated>2026-12-16T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette 1.0a49]]></title>
+        <id>https://simonwillison.net/2026/Dec/16/datasette/</id>
+        <link href="https://simonwillison.net/2026/Dec/16/datasette/"/>
+        <updated>2026-12-16T05:30:37.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/simonw/datasette/releases/tag/1.0a49">datasette 1.0a49</a></p>
+        <p>I covered the biggest feature in this release in <a href="https://simonwillison.net/2026/Dec/14/refactoring-tables/">this advent video</a> a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key.</p>
+<p>The release also features a new API explorer - <a href="https://latest.datasette.io/-/api">try that out here</a> - as well as an improved system for tracking and then debugging permission checks.</p>
+<p>Datasette tracks the 200 most recent permission checks that were performed, so users with the <code>permissions-debug</code> permission can debug permissions policies.</p>
+<p>This interface was pretty noisy, since a page might run dozens of permission checks just for things like seeing if the user should have a visible "edit" button or not.</p>
+<p>Datasette core now marks permission checks as "used" when they gate a real action that the user has performed - like updating or deleting a row. Plugins can then use the new <a href="https://docs.datasette.io/en/latest/plugin_hooks.html#request-permission-checks-datasette-request-checks-status-code">request_permission_checks()</a> hook to take custom actions against the list of checks used during a request.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/annotated-release-notes">annotated-release-notes</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Deutsche Telekom turns conversation into connection]]></title>
+        <id>https://openai.com/business/customer-stories/deutsche-telekom-iaw</id>
+        <link href="https://openai.com/business/customer-stories/deutsche-telekom-iaw"/>
+        <updated>2026-12-16T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Brex is testing Daybreak to speed up security reviews]]></title>
+        <id>https://openai.com/business/customer-stories/brex-daybreak-security-reviews</id>
+        <link href="https://openai.com/business/customer-stories/brex-daybreak-security-reviews"/>
+        <updated>2026-12-16T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[PhotoPeel: Decomposing Photos into Multiple Layers]]></title>
+        <id>photopeel-layer-decomposition</id>
+        <link href="https://machinelearning.apple.com/research/photopeel-layer-decomposition"/>
+        <updated>2026-12-16T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Image layer decomposition converts an image into editable RGBA foreground layers and a background image. However, pretrained diffusion models typically use VAEs that encode only RGB images. Most decomposition methods therefore train a specialized RGBA-VAE or an additional alpha decoder, which adds a separate training stage before adapting the diffusion backbone. We introduce PhotoPeel, which adapts a pretrained diffusion transformer for multi-layer decomposition while keeping its original RGB-VAE frozen. Representing each foreground alpha matte as a grayscale image allows the same VAE to…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)]]></title>
+        <id>https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/</id>
+        <link href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"/>
+        <updated>2026-12-15T23:54:07.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://datasette.io/videos/day-15-fly-sprites">Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)</a></strong></p>
+<a href="https://fly.io/">Fly.io</a> released <a href="https://fly.io/blog/sprites-2/">Sprites 2.0</a> today - the upgraded version of their Sprites sandboxing product, which I first wrote about <a href="https://simonwillison.net/2026/Jan/9/sprites-dev/">back in January</a>.</p>
+<p>I've been looking for ways to add sandboxed code execution to <a href="https://agent.datasette.io/">Datasette Agent</a>, to support things like importing arbitrary data and running data cleanup operations that can't be expressed using just SQL queries.</p>
+<p>Today's video is a demo of the brand new <a href="https://github.com/datasette/datasette-agent-sandbox-sprites">datasette-agent-sandbox-sprites</a> plugin, the first backend for my planned general <a href="https://github.com/datasette/datasette-agent-sandbox">datasette-agent-sandbox</a> abstraction.</p>
+<p><lite-youtube videoid="qYDOK5alwy8" js-api="js-api"
+  title="Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)"
+  playlabel="Play: Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)"
+> </lite-youtube></p>
+
+<p><small>Disclaimer: Fly.io have sponsored my work in the past, but I am independently excited about Sprites and have not been compensated for this video. I don't do sponsored content.</small>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/sandboxing">sandboxing</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/fly">fly</a>, <a href="https://simonwillison.net/tags/datasette-agent">datasette-agent</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-agent-sandbox-sprites 0.1a0]]></title>
+        <id>https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/</id>
+        <link href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/"/>
+        <updated>2026-12-15T22:58:14.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-agent-sandbox-sprites/releases/tag/0.1a0">datasette-agent-sandbox-sprites 0.1a0</a></p>
+        <p>A new plugin for <a href="https://agent.datasette.io/">Datasette Agent</a> that lets your agent sessions execute code in a sandbox powered by Fly's new <a href="https://fly.io/blog/sprites-2/">Sprites 2.0</a>. See <a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/">today's video demo</a> for details.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette-agent">datasette-agent</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/fly">fly</a>, <a href="https://simonwillison.net/tags/sandboxing">sandboxing</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-agent-sandbox 0.1a0]]></title>
+        <id>https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/</id>
+        <link href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/"/>
+        <updated>2026-12-15T22:50:58.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-agent-sandbox/releases/tag/0.1a0">datasette-agent-sandbox 0.1a0</a></p>
+        <p>An underlying abstraction that currently powers just <a href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/">datasette-agent-sandbox-sprites</a>.</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette-agent">datasette-agent</a>, <a href="https://simonwillison.net/tags/sandboxing">sandboxing</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[datasette-secrets 0.3a1]]></title>
+        <id>https://simonwillison.net/2026/Dec/15/datasette-secrets/</id>
+        <link href="https://simonwillison.net/2026/Dec/15/datasette-secrets/"/>
+        <updated>2026-12-15T22:27:05.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-secrets/releases/tag/0.3a1">datasette-secrets 0.3a1</a></p>
+        <p>This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your <code>internal.db</code> database.</p>
+<p>The new release fixes one minor bug and upgrades the UI.</p>
+<p><img alt="Not set (3) - then notes about adding SPRITES_API_KEY (for the Sprites 2 sandbox backend) and OPENAI_API_KEY with a link to their admin page." src="https://static.simonwillison.net/static/2026/datasette-secrets-ui.webp" /></p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Lyria 4: Evolving music generation into co-production]]></title>
+        <id>https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/</id>
+        <link href="https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"/>
+        <updated>2026-12-15T18:01:30.000Z</updated>
+        <summary type="html"><![CDATA[Lyria 4, our best music model yet, brings deep musical understanding, studio-grade sound, and targeted editing to music AI.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[A more helpful creative agent in Google Flow]]></title>
+        <id>https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/</id>
+        <link href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"/>
+        <updated>2026-12-15T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The judgement bubble]]></title>
+        <id>https://openai.com/index/the-judgement-bubble</id>
+        <link href="https://openai.com/index/the-judgement-bubble"/>
+        <updated>2026-12-15T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Dynamic Weird Machine Programming]]></title>
+        <id>https://openai.com/index/dynamic-weird-machine-programming</id>
+        <link href="https://openai.com/index/dynamic-weird-machine-programming"/>
+        <updated>2026-12-15T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Gemini 4 is helping scientists accelerate their research]]></title>
+        <id>https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/</id>
+        <link href="https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"/>
+        <updated>2026-12-15T17:53:30.000Z</updated>
+        <summary type="html"><![CDATA[See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Gemini 4 is helping scientists accelerate their research]]></title>
+        <id>https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/</id>
+        <link href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"/>
+        <updated>2026-12-15T17:30:00.000Z</updated>
+        <summary type="html"><![CDATA[See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[New AI model made for your PHONE (no WiFi needed!)]]></title>
+        <id>https://www.youtube.com/shorts/arDChGn9LJI</id>
+        <link href="https://www.youtube.com/shorts/arDChGn9LJI"/>
+        <updated>2026-12-15T16:20:02.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Ask HN: How do I stop getting dumber]]></title>
+        <id>https://simonwillison.net/2026/Dec/15/hn-50906511/</id>
+        <link href="https://simonwillison.net/2026/Dec/15/hn-50906511/"/>
+        <updated>2026-12-15T15:58:40.000Z</updated>
+        <summary type="html"><![CDATA[<p><a href="https://news.ycombinator.com/item?id=50906074#50906511">My comment</a> on <a href="https://news.ycombinator.com/item?id=50906074">Ask HN: How do I stop getting dumber</a> &mdash; Hacker News.</p><p>Stay curious.</p>
+<p>One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more).</p>
+<p>In an interview in the "Coders at Work" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal understanding how data was arranged on spinning hard drive platters helped him figure out new ways to optimize the site, for example.</p>
+<p>See also "The Law of Leaky Abstractions" by Joel Spolsky: <a href="https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/">https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-a...</a></p>
+<p>AI makes this easier, because you can accelerate your rate of learning about different topics - IF you apply it thoughtfully and figure out the best way to use it as a learning resource. I'm having a ton of fun getting it to build me interactive explainers for things at the moment, for example.</p>
+<p>If you're worried about not learning right now that means you're already in a good position, because you're actively thinking about your own development. Lean into that, set yourself challenges, and remind yourself that you will never run out of new things to learn.</p>
+<p>(Later in my career I've also found that trying to learn things that are way outside my comfort zone helps keep me humble and keep me thinking about how to grow. I've been taking tap dancing classes at community college for example, and I <em>suck</em> at that.)</p>
+    
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/joel-spolsky">joel-spolsky</a>, <a href="https://simonwillison.net/tags/brad-fitzpatrick">brad-fitzpatrick</a>, <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/hacker-news">hacker-news</a>, <a href="https://simonwillison.net/tags/careers">careers</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How scientists really use AI, according to new data]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"/>
+        <updated>2026-12-15T15:00:00.000Z</updated>
+        <summary type="html"><![CDATA[New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[3 things we learned from 60 million AI interactions]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"/>
+        <updated>2026-12-15T14:00:00.000Z</updated>
+        <summary type="html"><![CDATA[AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Gemini Decision 2: A frontier decision model]]></title>
+        <id>https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/</id>
+        <link href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"/>
+        <updated>2026-12-15T09:55:26.000Z</updated>
+        <summary type="html"><![CDATA[Gemini Decision 2: a faster, frontier Decisions API upgrade with big gains in long-context, multimodal, and routing tasks.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Meesho lets AI clear low-risk pull requests]]></title>
+        <id>https://openai.com/business/customer-stories/meesho-code-review-codex</id>
+        <link href="https://openai.com/business/customer-stories/meesho-code-review-codex"/>
+        <updated>2026-12-15T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[AI use is accelerating. So is the gap between companies.]]></title>
+        <id>https://openai.com/index/enterprise-ai-in-2027</id>
+        <link href="https://openai.com/index/enterprise-ai-in-2027"/>
+        <updated>2026-12-15T06:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[GPT-6.3 Astra is WAY Better Than I Expected!]]></title>
+        <id>https://www.youtube.com/watch?v=SNiOGPa752Q</id>
+        <link href="https://www.youtube.com/watch?v=SNiOGPa752Q"/>
+        <updated>2026-12-15T00:08:48.000Z</updated>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Refactoring tables in Datasette with "extract columns" (Datasette Advent Day 14)]]></title>
+        <id>https://simonwillison.net/2026/Dec/14/refactoring-tables/</id>
+        <link href="https://simonwillison.net/2026/Dec/14/refactoring-tables/"/>
+        <updated>2026-12-14T23:52:55.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://datasette.io/videos/day-14-extract-columns">Refactoring tables in Datasette with &quot;extract columns&quot; (Datasette Advent Day 14)</a></strong></p>
+Today's demo is a feature that I just landed but have not yet released in an alpha - "extract columns" (<a href="https://github.com/simonw/datasette/pull/3225">PR here</a>), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table.</p>
+<p>I'm evolving Datasette to add more features for cleaning data. This one is a UI over the <a href="https://sqlite-utils.datasette.io/en/stable/python-api.html#extracting-columns-into-a-separate-table">sqlite-utils extract</a> mechanism, which is becoming a bit of a trend for Datasette features.</p>
+<p><lite-youtube videoid="Dp9qQLwf_u8" js-api="js-api"
+  title="Refactoring tables in Datasette with extract columns (Datasette Advent Day 14)"
+  playlabel="Play: Refactoring tables in Datasette with extract columns (Datasette Advent Day 14)"
+> </lite-youtube>
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/youtube">youtube</a>, <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/sqlite-utils">sqlite-utils</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Quoting Sarah Drasner]]></title>
+        <id>https://simonwillison.net/2026/Dec/14/sarah-drasner/</id>
+        <link href="https://simonwillison.net/2026/Dec/14/sarah-drasner/"/>
+        <updated>2026-12-14T23:01:10.000Z</updated>
+        <summary type="html"><![CDATA[<blockquote cite="https://sarah.dev/blog/recalculating-how-we-use-webassembly/"><p><strong>AI has changed things</strong>: it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...]</p>
+<p>You don't need a Google-sized platform team to care anymore. If you're building plugin systems, edge compute, multi-client shared logic, or sandboxes for agent-generated code, the math on WASM has changed. Worth a fresh look if you wrote it off a couple years ago.</p></blockquote>
+<p class="cite">&mdash; <a href="https://sarah.dev/blog/recalculating-how-we-use-webassembly/">Sarah Drasner</a>, Recalculating How We Use WebAssembly</p>
+
+    <p>Tags: <a href="https://simonwillison.net/tags/sandboxing">sandboxing</a>, <a href="https://simonwillison.net/tags/webassembly">webassembly</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”]]></title>
+        <id>https://openai.com/index/norad-tracks-santa-2026</id>
+        <link href="https://openai.com/index/norad-tracks-santa-2026"/>
+        <updated>2026-12-14T20:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Meet Skydive]]></title>
+        <id>https://openai.com/index/meet-skydive</id>
+        <link href="https://openai.com/index/meet-skydive"/>
+        <updated>2026-12-14T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Is insurance the answer?]]></title>
+        <id>https://openai.com/index/is-insurance-the-answer</id>
+        <link href="https://openai.com/index/is-insurance-the-answer"/>
+        <updated>2026-12-14T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[OpenAI just crashed Anthropic's trillion-dollar party...]]></title>
+        <id>https://www.youtube.com/watch?v=kQf7sUyjQ_o</id>
+        <link href="https://www.youtube.com/watch?v=kQf7sUyjQ_o"/>
+        <updated>2026-12-14T17:44:23.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[This “Evil” AI App Just Raised $70M]]></title>
+        <id>https://www.youtube.com/shorts/3OWGetv_zGk</id>
+        <link href="https://www.youtube.com/shorts/3OWGetv_zGk"/>
+        <updated>2026-12-14T15:24:39.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Preserving human understanding in the age of superintelligence]]></title>
+        <id>https://openai.com/index/preserving-human-understanding</id>
+        <link href="https://openai.com/index/preserving-human-understanding"/>
+        <updated>2026-12-14T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Self driving car that’s half the price of Tesla?!]]></title>
+        <id>https://www.youtube.com/shorts/z3k6g6RjQ9g</id>
+        <link href="https://www.youtube.com/shorts/z3k6g6RjQ9g"/>
+        <updated>2026-12-14T03:03:22.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How teams across MIXI build software with Codex]]></title>
+        <id>https://openai.com/business/customer-stories/mixi-codex</id>
+        <link href="https://openai.com/business/customer-stories/mixi-codex"/>
+        <updated>2026-12-14T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[At CodeRabbit, a designer turns ideas into software with Codex]]></title>
+        <id>https://openai.com/business/customer-stories/coderabbit-design-production-codex</id>
+        <link href="https://openai.com/business/customer-stories/coderabbit-design-production-codex"/>
+        <updated>2026-12-14T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Ollive AI keeps agents in check with the Decisions API and Codex]]></title>
+        <id>https://openai.com/business/customer-stories/ollive-ai-decisions-api</id>
+        <link href="https://openai.com/business/customer-stories/ollive-ai-decisions-api"/>
+        <updated>2026-12-14T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[This is blowing my mind (GPT-6.3 Astra)]]></title>
+        <id>https://www.youtube.com/shorts/-HajZWdnZ-s</id>
+        <link href="https://www.youtube.com/shorts/-HajZWdnZ-s"/>
+        <updated>2026-12-12T02:06:52.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[AI News: 5 Things That Blew My Mind This Week]]></title>
+        <id>https://www.youtube.com/watch?v=4jnAd8OTUCg</id>
+        <link href="https://www.youtube.com/watch?v=4jnAd8OTUCg"/>
+        <updated>2026-12-11T20:15:34.000Z</updated>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Introducing GPT‑6.3 Astra]]></title>
+        <id>https://openai.com/index/introducing-gpt-6-3-astra</id>
+        <link href="https://openai.com/index/introducing-gpt-6-3-astra"/>
+        <updated>2026-12-11T19:00:00.000Z</updated>
+        <summary type="html"><![CDATA[We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The company that guards your secrets just lost its own...]]></title>
+        <id>https://www.youtube.com/watch?v=JQ9DVTD6fGw</id>
+        <link href="https://www.youtube.com/watch?v=JQ9DVTD6fGw"/>
+        <updated>2026-12-11T18:08:20.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Easing power grid congestion]]></title>
+        <id>https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/</id>
+        <link href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"/>
+        <updated>2026-12-11T14:59:34.000Z</updated>
+        <summary type="html"><![CDATA[CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Mozilla used GPT-6 Cyber to find 146 Firefox bugs]]></title>
+        <id>https://openai.com/business/customer-stories/mozilla-firefox-security</id>
+        <link href="https://openai.com/business/customer-stories/mozilla-firefox-security"/>
+        <updated>2026-12-11T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Accurate, robust transcription for real-world audio]]></title>
+        <id>https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/</id>
+        <link href="https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"/>
+        <updated>2026-12-10T17:06:40.000Z</updated>
+        <summary type="html"><![CDATA[Gemini Transcribe 1 and Live 1 bring higher-accuracy voice-agent streaming, 8-hour batch transcription, and 1,000-term biasing.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[New updates to SynthID Detector]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"/>
+        <updated>2026-12-10T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Playground is expanding to more countries and languages around the world.]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/ai/playground-expansion/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/ai/playground-expansion/"/>
+        <updated>2026-12-10T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Search Live adds new visual responses for your voice conversations.]]></title>
+        <id>https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/</id>
+        <link href="https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"/>
+        <updated>2026-12-10T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Google Search Live now delivers visual responses to support voice conversations. Get the details.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Our work with the Farm Bureau to support U.S. farmers]]></title>
+        <id>https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/</id>
+        <link href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"/>
+        <updated>2026-12-10T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[We’re working with the American Farm Bureau Federation to back rural startups, offer no-cost training, and hear directly from farmers.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Investing in San Francisco]]></title>
+        <id>https://openai.com/index/investing-in-san-francisco-housing</id>
+        <link href="https://openai.com/index/investing-in-san-francisco-housing"/>
+        <updated>2026-12-10T15:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Honoring human rights defenders]]></title>
+        <id>https://openai.com/index/honoring-human-rights-defenders</id>
+        <link href="https://openai.com/index/honoring-human-rights-defenders"/>
+        <updated>2026-12-10T14:00:00.000Z</updated>
+        <summary type="html"><![CDATA[On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[AlphaFold Kinome: Mapping the internal wiring of the cell]]></title>
+        <id>https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/</id>
+        <link href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"/>
+        <updated>2026-12-10T13:59:25.000Z</updated>
+        <summary type="html"><![CDATA[AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Additional privacy information for Australian users]]></title>
+        <id>https://openai.com/policies/au-privacy-information</id>
+        <link href="https://openai.com/policies/au-privacy-information"/>
+        <updated>2026-12-10T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Reconstructing molecular structures with AI]]></title>
+        <id>https://openai.com/index/reconstructing-molecular-structures-with-ai</id>
+        <link href="https://openai.com/index/reconstructing-molecular-structures-with-ai"/>
+        <updated>2026-12-10T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Firmware Vulnerability Research With Codex]]></title>
+        <id>https://openai.com/business/learn/firmware-vulnerability-research-with-codex</id>
+        <link href="https://openai.com/business/learn/firmware-vulnerability-research-with-codex"/>
+        <updated>2026-12-10T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[A Unified Framework for Probability Estimation of Data-Dependent Events]]></title>
+        <id>unified-framework-probability-estimation</id>
+        <link href="https://machinelearning.apple.com/research/unified-framework-probability-estimation"/>
+        <updated>2026-12-10T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[We study the general problem of estimating D(G(S)), the probability that an unknown distribution D assigns to an event determined by a sample S of n i.i.d. draws from D through a known mapping G. The estimation algorithm knows G and S but does not have access to any additional samples from D. This formulation captures classical missing mass, the data-dependent targets of adaptive data analysis and post-selection inference, and the test error of a data-trained predictor, whose estimation was recently studied by Gastpar et al. (2024a,b). Within this framework we examine the two classical…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks]]></title>
+        <id>knack-sample-efficient-learning</id>
+        <link href="https://machinelearning.apple.com/research/knack-sample-efficient-learning"/>
+        <updated>2026-12-10T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Small language models rarely run production decisions because they trail large models without fine-tuning. Yet parameter count mainly limits knowledge and single-pass depth limits multi-step reasoning. For classification, tagging and reranking, a 0.8B model’s pretrained features already suffice and need only supervision. We present Knack (Qwen3.5-0.8B), which learns online while serving inputs with no human labels. System 1 fetches 50 candidates from a frozen layer-7 bank, aligns them via a contextualizer, and ranks all 50 in one pass, while an asynchronous teacher labels a shift-aware subset…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context]]></title>
+        <id>astra-bench</id>
+        <link href="https://machinelearning.apple.com/research/astra-bench"/>
+        <updated>2026-12-10T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Next-generation AI must manage vast personal data, diverse tools, and multi-step reasoning, yet most benchmarks remain context-free and single-turn. We present ASTRA-bench (Assistant Skills in Tool-use, Reasoning & Action-planning), a benchmark that uniquely unifies time-evolving personal context with an interactive toolbox and complex user intents. Our event-driven pipeline generates 2,413 scenarios across four protagonists, grounded in longitudinal life events and annotated by referential, functional, and informational complexity. Evaluation of state-of-the-art models (e.g…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Try your Google AI Ultra plan in eligible coding agents]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"/>
+        <updated>2026-12-09T22:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Use your Google AI Ultra plan with Gemini 4 in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Anthropic's mathematician is hiding his work from OpenAI...]]></title>
+        <id>https://www.youtube.com/watch?v=UiZvk0CbId4</id>
+        <link href="https://www.youtube.com/watch?v=UiZvk0CbId4"/>
+        <updated>2026-12-09T22:22:11.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Honest review of the "most realistic" AI ever...]]></title>
+        <id>https://www.youtube.com/shorts/tFy9VPSs1Xw</id>
+        <link href="https://www.youtube.com/shorts/tFy9VPSs1Xw"/>
+        <updated>2026-12-09T20:00:15.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm]]></title>
+        <id>https://openai.com/index/violence-interventions-in-chatgpt</id>
+        <link href="https://openai.com/index/violence-interventions-in-chatgpt"/>
+        <updated>2026-12-09T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[We’re co-designing an AI research assistant for policymakers.]]></title>
+        <id>https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/</id>
+        <link href="https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"/>
+        <updated>2026-12-09T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Mazda and OpenAI are rethinking automotive design with Astra]]></title>
+        <id>https://openai.com/index/mazda-openai-automotive-design-astra</id>
+        <link href="https://openai.com/index/mazda-openai-automotive-design-astra"/>
+        <updated>2026-12-09T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Sneaky AI Breakthroughs Everybody Missed]]></title>
+        <id>https://www.youtube.com/watch?v=Bf2pAcn394M</id>
+        <link href="https://www.youtube.com/watch?v=Bf2pAcn394M"/>
+        <updated>2026-12-09T15:30:31.000Z</updated>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How much water and electricity does AI use?]]></title>
+        <id>https://openai.com/index/how-much-water-and-electricity-does-ai-use</id>
+        <link href="https://openai.com/index/how-much-water-and-electricity-does-ai-use"/>
+        <updated>2026-12-09T09:00:00.000Z</updated>
+        <summary type="html"><![CDATA[New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[AI Agents Need Persistent Awareness, Not Just External Memory]]></title>
+        <id>persistent-awareness-external-memory</id>
+        <link href="https://machinelearning.apple.com/research/persistent-awareness-external-memory"/>
+        <updated>2026-12-09T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Agentic AI systems are increasingly expected to operate over long horizons, yet current architectures lack a scalable mechanism for maintaining awareness of past interactions. We formalize awareness of the past as an agent’s ability to condition its behavior on a structured, selective representation of its prior trajectory. This position paper argues that existing approaches based on context windows and retrieval from external memory provide only partial approximations of this capability, leading to fragmented state and degraded long-horizon performance. We analyze continual learning as a…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Scaling a coordinated response to critical vulnerabilities]]></title>
+        <id>https://openai.com/index/vulnerability-response-with-ai</id>
+        <link href="https://openai.com/index/vulnerability-response-with-ai"/>
+        <updated>2026-12-08T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.]]></title>
+        <id>https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/</id>
+        <link href="https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"/>
+        <updated>2026-12-08T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Create and edit images in Search with Nano Banana 3, our best image model yet.]]></title>
+        <id>https://blog.google/products-and-platforms/products/search/nano-banana-3-search/</id>
+        <link href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"/>
+        <updated>2026-12-08T17:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Nano Banana 3 brings precise creative control to your images]]></title>
+        <id>https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/</id>
+        <link href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"/>
+        <updated>2026-12-08T14:20:38.000Z</updated>
+        <summary type="html"><![CDATA[Nano Banana 3 is our most precise image model with transparent backgrounds, consistent characters, and durable multi-turn edits.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Introducing Gemini Helium]]></title>
+        <id>https://deepmind.google/blog/introducing-gemini-helium/</id>
+        <link href="https://deepmind.google/blog/introducing-gemini-helium/"/>
+        <updated>2026-12-08T14:20:38.000Z</updated>
+        <summary type="html"><![CDATA[Gemini Helium brings best-in-class intelligence speed and efficiency to high-volume workloads, parallel subagents, and everyday tasks.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Perplexity builds and secures AI search with Codex and Daybreak]]></title>
+        <id>https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</id>
+        <link href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex"/>
+        <updated>2026-12-08T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Millennium expands access to OpenAI models and expertise]]></title>
+        <id>https://openai.com/index/millennium-expands-openai-access</id>
+        <link href="https://openai.com/index/millennium-expands-openai-access"/>
+        <updated>2026-12-08T05:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[PHP's biggest defender just rebuilt his life's work in Rust...]]></title>
+        <id>https://www.youtube.com/watch?v=ICptdNWO4S0</id>
+        <link href="https://www.youtube.com/watch?v=ICptdNWO4S0"/>
+        <updated>2026-12-07T20:21:17.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Join Google and Kaggle’s new AI Evaluation Intensive]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"/>
+        <updated>2026-12-07T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Rubrics as Privileged Information for Open-Ended Generation]]></title>
+        <id>rubrics-privileged-information</id>
+        <link href="https://machinelearning.apple.com/research/rubrics-privileged-information"/>
+        <updated>2026-12-07T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[On-policy self-distillation (OPSD), where a single model acts as both student and teacher with different contexts, has shown promise in verifiable domains like math, where hard privileged information (PI) in the form of ground-truth answers structurally constrains valid continuations. We extend OPSD to open-ended generation using soft PI in the form of rubrics that guide preferences but admit many valid responses. Rubrics have served as scalar rewards for reinforcement learning (RL); we show that they provide substantially richer signal as dense PI for distillation, and contrary to intuition…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Multiplayer Agents Everywhere you Work]]></title>
+        <id>https://cursor.com/changelog/multiplayer-slack</id>
+        <link href="https://cursor.com/changelog/multiplayer-slack"/>
+        <updated>2026-12-07T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Dec 7, 2026 · Changelog]]></summary>
+        <author>
+            <name>Cursor Changelog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Joint statement from OpenAI and Anthropic on recent advances in cryptography]]></title>
+        <id>https://openai.com/index/joint-statement-recent-advances-cryptography</id>
+        <link href="https://openai.com/index/joint-statement-recent-advances-cryptography"/>
+        <updated>2026-12-05T09:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[CoRe: Jointly Learning Contextual Representations for Understanding and Generation]]></title>
+        <id>core-contextual-representations</id>
+        <link href="https://machinelearning.apple.com/research/core-contextual-representations"/>
+        <updated>2026-12-05T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained…]]></summary>
+        <author>
+            <name>Apple Machine Learning Research</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[I tried Amazon's new open-weight model... can it beat China?]]></title>
+        <id>https://www.youtube.com/watch?v=jB7dhzsucMs</id>
+        <link href="https://www.youtube.com/watch?v=jB7dhzsucMs"/>
+        <updated>2026-12-04T16:48:06.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Expanding AI access for California’s public servants]]></title>
+        <id>https://openai.com/index/expanding-ai-access-california-government</id>
+        <link href="https://openai.com/index/expanding-ai-access-california-government"/>
+        <updated>2026-12-04T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Sierra completes 3 months of work in 2 days with Codex]]></title>
+        <id>https://openai.com/business/customer-stories/sierra-internal-ai-codex</id>
+        <link href="https://openai.com/business/customer-stories/sierra-internal-ai-codex"/>
+        <updated>2026-12-04T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Introducing mid-conversation instructions in the Gemini API]]></title>
+        <id>https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</id>
+        <link href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"/>
+        <updated>2026-12-03T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Update system instructions and tools mid-conversation while preserving your prompt cache.]]></summary>
+        <author>
+            <name>AI</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Intuit and OpenAI build NightFalcon to secure complex workflows]]></title>
+        <id>https://openai.com/business/customer-stories/intuit</id>
+        <link href="https://openai.com/business/customer-stories/intuit"/>
+        <updated>2026-12-03T14:00:00.000Z</updated>
+        <summary type="html"><![CDATA[NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How we measure alignment]]></title>
+        <id>https://openai.com/index/how-we-measure-alignment</id>
+        <link href="https://openai.com/index/how-we-measure-alignment"/>
+        <updated>2026-12-03T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Pillsbury is rethinking access to its collective legal knowledge]]></title>
+        <id>https://openai.com/business/customer-stories/pillsbury</id>
+        <link href="https://openai.com/business/customer-stories/pillsbury"/>
+        <updated>2026-12-03T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The demand for frontier intelligence]]></title>
+        <id>https://openai.com/index/the-demand-for-frontier-intelligence</id>
+        <link href="https://openai.com/index/the-demand-for-frontier-intelligence"/>
+        <updated>2026-12-02T20:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Leave a Nest’s CIO caught an outdated slide with his dot]]></title>
+        <id>https://openai.com/business/customer-stories/leave-a-nest</id>
+        <link href="https://openai.com/business/customer-stories/leave-a-nest"/>
+        <updated>2026-12-02T20:00:00.000Z</updated>
+        <summary type="html"><![CDATA[The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Did AI just crack the 49 year old math that secures the internet?]]></title>
+        <id>https://www.youtube.com/watch?v=_uakNjlJ718</id>
+        <link href="https://www.youtube.com/watch?v=_uakNjlJ718"/>
+        <updated>2026-12-02T19:53:19.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Joint statement on transition to post-quantum cryptography]]></title>
+        <id>https://openai.com/index/joint-statement-post-quantum-cryptography</id>
+        <link href="https://openai.com/index/joint-statement-post-quantum-cryptography"/>
+        <updated>2026-12-02T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots]]></title>
+        <id>https://openai.com/index/expanding-our-salesforce-partnership</id>
+        <link href="https://openai.com/index/expanding-our-salesforce-partnership"/>
+        <updated>2026-12-02T01:05:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How GoDaddy brings OpenAI Daybreak into everyday security work]]></title>
+        <id>https://openai.com/business/customer-stories/godaddy</id>
+        <link href="https://openai.com/business/customer-stories/godaddy"/>
+        <updated>2026-12-02T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Momentic builds software tests that adapt as products change]]></title>
+        <id>https://openai.com/business/customer-stories/momentic</id>
+        <link href="https://openai.com/business/customer-stories/momentic"/>
+        <updated>2026-12-02T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Bringing dots to more people in ChatGPT]]></title>
+        <id>https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</id>
+        <link href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"/>
+        <updated>2026-12-02T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[CellGemma: Predicting cell responses to help accelerate cancer research]]></title>
+        <id>https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/</id>
+        <link href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"/>
+        <updated>2026-12-01T17:01:46.000Z</updated>
+        <summary type="html"><![CDATA[CellGemma predicts how human cells respond to candidate treatments to help researchers prioritize cancer therapy strategies.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Accurate scientific data curation and citation verification with Google Antigravity]]></title>
+        <id>https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/</id>
+        <link href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"/>
+        <updated>2026-12-01T16:58:29.000Z</updated>
+        <summary type="html"><![CDATA[New Scientific Literature customizations to turn papers into datasets and verified manuscripts.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[OpenAI and AWS expand partnership at re:Invent]]></title>
+        <id>https://openai.com/index/openai-aws-reinvent-2026</id>
+        <link href="https://openai.com/index/openai-aws-reinvent-2026"/>
+        <updated>2026-12-01T16:30:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The biggest launch in gaming history has one major flaw...]]></title>
+        <id>https://www.youtube.com/watch?v=Me_NU5PI8Vk</id>
+        <link href="https://www.youtube.com/watch?v=Me_NU5PI8Vk"/>
+        <updated>2026-11-30T20:34:51.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Netomi unlocks the agentic web for the enterprise]]></title>
+        <id>https://openai.com/business/customer-stories/netomi-2026</id>
+        <link href="https://openai.com/business/customer-stories/netomi-2026"/>
+        <updated>2026-11-30T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[People must remain in control of the future]]></title>
+        <id>https://openai.com/index/people-must-remain-in-control-of-the-future</id>
+        <link href="https://openai.com/index/people-must-remain-in-control-of-the-future"/>
+        <updated>2026-11-30T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Smart Biz iT builds a cyber coach for small businesses with dots]]></title>
+        <id>https://openai.com/business/customer-stories/smart-biz-it-dots</id>
+        <link href="https://openai.com/business/customer-stories/smart-biz-it-dots"/>
+        <updated>2026-11-30T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The wild world of tech in 2027...]]></title>
+        <id>https://www.youtube.com/watch?v=sPGzM3ktJVE</id>
+        <link href="https://www.youtube.com/watch?v=sPGzM3ktJVE"/>
+        <updated>2026-11-27T16:08:25.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[17 million lines of AI slop just cracked a 167-year-old math problem...]]></title>
+        <id>https://www.youtube.com/watch?v=Jatwf_XOncE</id>
+        <link href="https://www.youtube.com/watch?v=Jatwf_XOncE"/>
+        <updated>2026-11-25T17:19:51.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity]]></title>
+        <id>https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/</id>
+        <link href="https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"/>
+        <updated>2026-11-24T13:07:53.000Z</updated>
+        <summary type="html"><![CDATA[Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[GPT-6 models demonstrate intrinsic protein-design capabilities]]></title>
+        <id>https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities</id>
+        <link href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"/>
+        <updated>2026-11-24T13:00:00.000Z</updated>
+        <summary type="html"><![CDATA[GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Searching for distant planets with Astra]]></title>
+        <id>https://openai.com/index/searching-for-distant-planets-with-astra</id>
+        <link href="https://openai.com/index/searching-for-distant-planets-with-astra"/>
+        <updated>2026-11-24T11:00:00.000Z</updated>
+        <summary type="html"><![CDATA[See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Intentful uses dots to make more time for growth]]></title>
+        <id>https://openai.com/business/customer-stories/intentful-dots</id>
+        <link href="https://openai.com/business/customer-stories/intentful-dots"/>
+        <updated>2026-11-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Clay helps sales teams win with Codex and ChatGPT]]></title>
+        <id>https://openai.com/business/customer-stories/clay-plugins-openai</id>
+        <link href="https://openai.com/business/customer-stories/clay-plugins-openai"/>
+        <updated>2026-11-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[ChatGPT and Codex integrations help Clay’s users research deals and turn data into go-to-market plays, with GPT-6 models handling the reasoning.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How iFood scales coding agents across 15,000 repositories]]></title>
+        <id>https://openai.com/business/customer-stories/ifood</id>
+        <link href="https://openai.com/business/customer-stories/ifood"/>
+        <updated>2026-11-24T00:00:00.000Z</updated>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[OpenAI and Cisco introduce Shirudo]]></title>
+        <id>https://openai.com/index/introducing-shirudo</id>
+        <link href="https://openai.com/index/introducing-shirudo"/>
+        <updated>2026-11-23T21:20:00.000Z</updated>
+        <summary type="html"><![CDATA[OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Opus just lost to the last company you'd expect...]]></title>
+        <id>https://www.youtube.com/watch?v=jP9yjEDlc4k</id>
+        <link href="https://www.youtube.com/watch?v=jP9yjEDlc4k"/>
+        <updated>2026-11-23T19:14:30.000Z</updated>
+        <author>
+            <name>Fireship</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Finding faster quantum algorithms with agents and formal verification]]></title>
+        <id>https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/</id>
+        <link href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"/>
+        <updated>2026-11-23T16:59:40.000Z</updated>
+        <summary type="html"><![CDATA[Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.]]></summary>
+        <author>
+            <name>Google DeepMind News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Connected intelligence for in-house legal]]></title>
+        <id>https://openai.com/business/learn/connected-intelligence-for-in-house-legal</id>
+        <link href="https://openai.com/business/learn/connected-intelligence-for-in-house-legal"/>
+        <updated>2026-11-23T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll of LECG, and Cooley’s Richard Segal explore how AI can help in-house legal teams connect business context, build reusable workflows and get more from outside counsel.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Richpanel helps companies automate 50% of support in 30 days]]></title>
+        <id>https://openai.com/business/customer-stories/richpanel-ai-customer-support</id>
+        <link href="https://openai.com/business/customer-stories/richpanel-ai-customer-support"/>
+        <updated>2026-11-23T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Richpanel uses GPT-6 Astra and GPT-6.1 Sol to equip its AI support agents with tools and procedures, and GPT-6 Luna for their conversations.]]></summary>
+        <author>
+            <name>OpenAI News</name>
+        </author>
+    </entry>
+</feed>
