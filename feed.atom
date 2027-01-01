@@ -1,10 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>urn:2026-12-31T05:07:19.348Z</id>
+    <id>urn:2027-01-01T05:31:12.051Z</id>
     <title>osmos::feed</title>
-    <updated>2026-12-31T05:07:19.348Z</updated>
+    <updated>2027-01-01T05:31:12.051Z</updated>
     <generator>osmosfeed 1.15.1</generator>
     <link rel="alternate" href="index.html"/>
+    <entry>
+        <title type="html"><![CDATA[Quoting Ben Collins]]></title>
+        <id>https://simonwillison.net/2027/Jan/1/ben-collins/</id>
+        <link href="https://simonwillison.net/2027/Jan/1/ben-collins/"/>
+        <updated>2027-01-01T01:39:12.000Z</updated>
+        <summary type="html"><![CDATA[<blockquote cite="https://bsky.app/profile/bencollins.bsky.social/post/3n5z27sjnvc2q"><p>The best New Years Resolution I ever had was the year when I vowed if an article, song, joke, painting, TV show, movie, or anything moved me in some new or real way, I'd make a real effort to reach out to that person and let them know it made my life better. Many responded. It always made their day. </p>
+<p>A lot of people assume people making stuff are constantly getting drowned in compliments. It's actually a pretty negative world out there recently! You could really convince somebody to keep going. Compliments are free, give them away liberally.</p></blockquote>
+<p class="cite">&mdash; <a href="https://bsky.app/profile/bencollins.bsky.social/post/3n5z27sjnvc2q">Ben Collins</a></p>
+
+    <p>Tags: <a href="https://simonwillison.net/tags/ben-collins">ben-collins</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[unkernel]]></title>
+        <id>https://simonwillison.net/2026/Dec/31/unkernel/</id>
+        <link href="https://simonwillison.net/2026/Dec/31/unkernel/"/>
+        <updated>2026-12-31T23:47:39.000Z</updated>
+        <summary type="html"><![CDATA[<p><strong><a href="https://github.com/pithings/unkernel">unkernel</a></strong></p>
+unkernel describes itself as "a real Linux kernel, compiled to WebAssembly". It's a new project from <a href="https://github.com/pi0">Pooya Parsa</a>, who has serious open source credentials as maintainer/creator of <a href="https://nitro.build/">Nitro</a>, <a href="https://h3.dev/">H3</a>, and <a href="https://github.com/unjs">UnJS</a>.</p>
+<p>I've previously experimented with <a href="">v86</a> for running Linux in WebAssembly, but that project emulates an entire computer where unkernel offers a smaller and faster mechanism where syscalls are handled directly by the kernel running as native WASM.</p>
+<p>The project launched <a href="https://x.com/_pi0_/status/2122108016845566358">in November</a> but is already attracting a flurry of activity.</p>
+<p>It works great in a browser, but I'm also excited about its potential application as a robust sandbox for server-side code.</p>
+<p><a href="https://github.com/NJannasch/unkernel-rs">unkernel-rs</a> offers a Rust and Python package for running Linux 7.x micro-VMs, using <a href="https://wasmtime.dev">Wasmtime</a> as the WebAssembly engine.</p>
+<p>Here's a <code>uv</code> one-liner to try that out:</p>
+<pre><code>uv run --with unkernel-rs python -c '
+import unkernel_rs
+print(unkernel_rs.Vm().shell("uname -a").stdout_text)'
+</code></pre>
+<p>I get this output:</p>
+<p><code>Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux</code></p>
+<p>I came across unkernel while digging into <a href="https://github.com/southpolesteve/computerplease">computerplease</a> by Steve Faulkner, which uses unkernel to run extremely cheap full Linux machines inside Cloudflare's Durable Objects.
+
+
+    <p>Tags: <a href="https://simonwillison.net/tags/javascript">javascript</a>, <a href="https://simonwillison.net/tags/linux">linux</a>, <a href="https://simonwillison.net/tags/python">python</a>, <a href="https://simonwillison.net/tags/sandboxing">sandboxing</a>, <a href="https://simonwillison.net/tags/rust">rust</a>, <a href="https://simonwillison.net/tags/cloudflare">cloudflare</a>, <a href="https://simonwillison.net/tags/webassembly">webassembly</a>, <a href="https://simonwillison.net/tags/uv">uv</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Grok 5 and River-1-Base]]></title>
+        <id>https://simonwillison.net/2026/Dec/31/grok-5-river-1/</id>
+        <link href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/"/>
+        <updated>2026-12-31T23:33:36.000Z</updated>
+        <summary type="html"><![CDATA[<p>It's the last day of 2026 and two separate labs are rushing out one last model.</p>
+<p>SpaceX Super Intelligence (they embraced the <a href="https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/">"SI" embarrassment</a> by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service <a href="https://spacexsi.com/legal/terms-of-service/previous-2026-10-12">on October 12th</a>) just <a href="https://spacexsi.com/news/grok-5">announced Grok 5</a>.</p>
+<p>Their internal benchmarks rank it highly:</p>
+<blockquote>
+<p>On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models.</p>
+</blockquote>
+<p>Artificial Analysis <a href="https://artificialanalysis.ai/articles/grok-5">score it equal to Gemini 4 Neon</a>, just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, Grok 4.7.</p>
+<p>The SpaceXSI announcement has more details than we usually get from a closed frontier lab:</p>
+<blockquote>
+<p>Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens. [...]</p>
+<p>Grok 5 is the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days. [...]</p>
+</blockquote>
+<p>They even talked about their power usage during training:</p>
+<blockquote>
+<p>We also substantially improved hardware utilization during training. Each GB300 NVL72 rack is rated for 136 kilowatts of power. Our goal is to run the hardware as close to its rated maximum as possible. During Grok 5’s training, the median rack ran at 86% of its rated power and our next model is already running at 91%.</p>
+</blockquote>
+
+<p>I got access to the Grok-5 beta in Grok Build. Here's <a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F7ced94037555476a3e8cdf778839dced#assistant">a transcript for Generate an SVG of a pelican riding a bicycle</a>.</p>
+
+<p><img src="https://static.simonwillison.net/static/2026/grok-5-pelican.webp" alt="It's very good - legs either side of the pelicans, recognizable pelican, good background." /></p>
+
+
+<h4>And River-1-Base from a former-xAI co-founder</h4>
+<p>In related news, also releasing today is <a href="https://river.ai/river-1-base">River-1-Base</a> from newcomer River. River's CEO and co-founder is <a href="https://twitter.com/ibab">Igor Babuschkin</a>, who previously co-founded xAI.</p>
+<p>River-1-Base <a href="https://twitter.com/river_ai_inc/status/2138699333369495631">is a</a> "2.66T-parameter open-weight model (52.8B active, 1M context)":</p>
+<blockquote>
+<p>Built end-to-end by a team of 4 in ~60 days on NVIDIA GB300 GPUs [...]</p>
+<p>the entire run consumed roughly 1.38M GB300 GPU-hours, or ~$7.5M all-in at an example $5.45/hr market rate (~$6M at steady-state speed)</p>
+</blockquote>
+<p>2.66T parameters works out as <a href="https://huggingface.co/riverai-org/River-1-Base">5.32 TB</a> on Hugging Face, where it's released under <a href="https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE">an open weight license</a> that requires that any downstream model clearly carry “River” in its name.</p>
+<p>I haven't tried River-1 yet either - I'm waiting for it to show up on OpenRouter, ideally as an instruct-tuned variant.</p>
+<p>It's refreshing to finish the year with some transparency about model training compute, from both a proprietary and an open weight lab.</p>
+    
+        <p>Tags: <a href="https://simonwillison.net/tags/ai">ai</a>, <a href="https://simonwillison.net/tags/generative-ai">generative-ai</a>, <a href="https://simonwillison.net/tags/llms">llms</a>, <a href="https://simonwillison.net/tags/training-data">training-data</a>, <a href="https://simonwillison.net/tags/grok">grok</a>, <a href="https://simonwillison.net/tags/llm-release">llm-release</a>, <a href="https://simonwillison.net/tags/xai">xai</a></p>]]></summary>
+        <author>
+            <name>Simon Willison's Weblog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[My Biggest 2027 AI Prediction]]></title>
+        <id>https://www.youtube.com/shorts/rv4Y7M4uGGs</id>
+        <link href="https://www.youtube.com/shorts/rv4Y7M4uGGs"/>
+        <updated>2026-12-31T15:00:08.000Z</updated>
+        <summary type="html"><![CDATA[Sharing the latest news and advancements in AIDiscover More:🛠️ Explore AI Tools & News: https://futuretools.io/📰 Weekly Newsletter: https://futuretools.io/...]]></summary>
+        <author>
+            <name>Matt Wolfe</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[AI News + Vibe Coding Games With Chat]]></title>
         <id>https://www.youtube.com/watch?v=gUOe-SmydV8</id>
@@ -15,7 +108,7 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[I Built A Virtual World to Learn A Language]]></title>
+        <title type="html"><![CDATA[How I Learned A New Language With AI]]></title>
         <id>https://www.youtube.com/shorts/5Tkm88jI2ZY</id>
         <link href="https://www.youtube.com/shorts/5Tkm88jI2ZY"/>
         <updated>2026-12-30T22:03:54.000Z</updated>
@@ -552,15 +645,6 @@ Alex Garcia added <a href="https://docs.datasette.io/en/latest/internals.html#op
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Anthropic's best model now comes with a very long naughty list...]]></title>
-        <id>https://www.youtube.com/watch?v=aPqG5OIbiJo</id>
-        <link href="https://www.youtube.com/watch?v=aPqG5OIbiJo"/>
-        <updated>2026-12-22T20:12:56.000Z</updated>
-        <author>
-            <name>Fireship</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[This 3D-Printed “Arm” Is Freakishly Strong]]></title>
         <id>https://www.youtube.com/shorts/SIB2b2K161o</id>
         <link href="https://www.youtube.com/shorts/SIB2b2K161o"/>
@@ -751,15 +835,6 @@ Alex Garcia added <a href="https://docs.datasette.io/en/latest/internals.html#op
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Did Anthropic just kill Rust?]]></title>
-        <id>https://www.youtube.com/watch?v=04MpTEsSTHE</id>
-        <link href="https://www.youtube.com/watch?v=04MpTEsSTHE"/>
-        <updated>2026-12-21T20:12:46.000Z</updated>
-        <author>
-            <name>Fireship</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[This Robot Bird Launched Itself Out of Water]]></title>
         <id>https://www.youtube.com/shorts/kvvBeUA2fDU</id>
         <link href="https://www.youtube.com/shorts/kvvBeUA2fDU"/>
@@ -947,56 +1022,12 @@ Two new plugins for Datasette Advent today:</p>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[datasette-open-data-search 0.1a0]]></title>
-        <id>https://simonwillison.net/2026/Dec/18/datasette-open-data-search/</id>
-        <link href="https://simonwillison.net/2026/Dec/18/datasette-open-data-search/"/>
-        <updated>2026-12-18T19:54:46.000Z</updated>
-        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-open-data-search/releases/tag/0.1a0">datasette-open-data-search 0.1a0</a></p>
-        <p>One of the two new plugins demonstrated in <a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/">today's advent video</a>.</p>
-    
-    
-        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a></p>]]></summary>
-        <author>
-            <name>Simon Willison's Weblog</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[AI News: We Got A Flood of New AI This Week!]]></title>
         <id>https://www.youtube.com/watch?v=shv234jzvXY</id>
         <link href="https://www.youtube.com/watch?v=shv234jzvXY"/>
         <updated>2026-12-18T19:09:21.000Z</updated>
         <author>
             <name>Matt Wolfe</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[ijson-pyodide 3.6.0.post1]]></title>
-        <id>https://simonwillison.net/2026/Dec/18/ijson-pyodide/</id>
-        <link href="https://simonwillison.net/2026/Dec/18/ijson-pyodide/"/>
-        <updated>2026-12-18T17:30:39.000Z</updated>
-        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/simonw/ijson-pyodide/releases/tag/3.6.0.post1">ijson-pyodide 3.6.0.post1</a></p>
-        <p>See alse <a href="https://simonwillison.net/2026/Dec/17/re2-pyodide/">re2-pyodide</a> the other day - the <a href="https://github.com/ICRAR/ijson">ijson</a> Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until they have their own.</p>
-<p>You can use it in <code>pyproject.toml</code> like this:</p>
-<pre><code>dependencies = [
-    "ijson; sys_platform != 'emscripten'",
-    "ijson-pyodide; sys_platform == 'emscripten'",
-]
-</code></pre>
-<p>Now that Datasette plugins <a href="https://simonwillison.net/2026/Nov/17/datasette-lite/">work in Datasette Lite</a> I keep finding dependencies like this that need a Pyodide wheel.</p>
-    
-    
-        <p>Tags: <a href="https://simonwillison.net/tags/pyodide">pyodide</a>, <a href="https://simonwillison.net/tags/webassembly">webassembly</a>, <a href="https://simonwillison.net/tags/python">python</a>, <a href="https://simonwillison.net/tags/projects">projects</a>, <a href="https://simonwillison.net/tags/json">json</a>, <a href="https://simonwillison.net/tags/datasette-lite">datasette-lite</a></p>]]></summary>
-        <author>
-            <name>Simon Willison's Weblog</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Computers have 11 years left to learn how to count...]]></title>
-        <id>https://www.youtube.com/watch?v=I0wufgGa6VI</id>
-        <link href="https://www.youtube.com/watch?v=I0wufgGa6VI"/>
-        <updated>2026-12-18T17:06:49.000Z</updated>
-        <author>
-            <name>Fireship</name>
         </author>
     </entry>
     <entry>
@@ -1007,29 +1038,6 @@ Two new plugins for Datasette Advent today:</p>
         <summary type="html"><![CDATA[Look back on a year of progress at Google that transformed how people work, create, and solve problems.]]></summary>
         <author>
             <name>AI</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[datasette-unsafe-root-for-all 0.1a0]]></title>
-        <id>https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/</id>
-        <link href="https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/"/>
-        <updated>2026-12-18T15:33:37.000Z</updated>
-        <summary type="html"><![CDATA[<p><strong>Release:</strong> <a href="https://github.com/datasette/datasette-unsafe-root-for-all/releases/tag/0.1a0">datasette-unsafe-root-for-all 0.1a0</a></p>
-        <p>A really simple Datasette plugin - here's the full implementation:</p>
-<pre><span class="pl-k">from</span> <span class="pl-s1">datasette</span> <span class="pl-k">import</span> <span class="pl-s1">hookimpl</span>
-
-<span class="pl-en">@<span class="pl-en">hookimpl</span></span>
-<span class="pl-k">def</span> <span class="pl-en">actor_from_request</span>():
-    <span class="pl-k">return</span> {<span class="pl-s">"id"</span>: <span class="pl-s">"root"</span>}</pre>
-
-<p>I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins:</p>
-<pre><code>uvx --with datasette-unsafe-root-for-all datasette --root
-</code></pre>
-    
-    
-        <p>Tags: <a href="https://simonwillison.net/tags/datasette">datasette</a>, <a href="https://simonwillison.net/tags/uv">uv</a></p>]]></summary>
-        <author>
-            <name>Simon Willison's Weblog</name>
         </author>
     </entry>
     <entry>
@@ -1123,15 +1131,6 @@ Two new plugins for Datasette Advent today:</p>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Astra-6.3, Model 7, and Hyper-Acceleration]]></title>
-        <id>https://www.youtube.com/watch?v=7GZkLqD6qJg</id>
-        <link href="https://www.youtube.com/watch?v=7GZkLqD6qJg"/>
-        <updated>2026-12-17T18:39:07.000Z</updated>
-        <author>
-            <name>AI Explained</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Introducing EmbeddingGemma for Biomedicine]]></title>
         <id>https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/</id>
         <link href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"/>
@@ -1211,15 +1210,6 @@ Two new plugins for Datasette Advent today:</p>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Jensen's worst month just got even worse...]]></title>
-        <id>https://www.youtube.com/watch?v=gDui2Yjezmo</id>
-        <link href="https://www.youtube.com/watch?v=gDui2Yjezmo"/>
-        <updated>2026-12-16T21:15:00.000Z</updated>
-        <author>
-            <name>Fireship</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1]]></title>
         <id>https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/</id>
         <link href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"/>
@@ -1227,15 +1217,6 @@ Two new plugins for Datasette Advent today:</p>
         <summary type="html"><![CDATA[Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1, pushing the frontier of natural, real-time audio and video conversation.]]></summary>
         <author>
             <name>Google DeepMind News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[ChatGPT Just Changed How I Use My Computer]]></title>
-        <id>https://www.youtube.com/watch?v=LMPo_oh-T1U</id>
-        <link href="https://www.youtube.com/watch?v=LMPo_oh-T1U"/>
-        <updated>2026-12-16T19:58:28.000Z</updated>
-        <author>
-            <name>Matt Wolfe</name>
         </author>
     </entry>
     <entry>
@@ -1429,15 +1410,6 @@ Two new plugins for Datasette Advent today:</p>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[OpenAI just crashed Anthropic's trillion-dollar party...]]></title>
-        <id>https://www.youtube.com/watch?v=kQf7sUyjQ_o</id>
-        <link href="https://www.youtube.com/watch?v=kQf7sUyjQ_o"/>
-        <updated>2026-12-14T17:44:23.000Z</updated>
-        <author>
-            <name>Fireship</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Preserving human understanding in the age of superintelligence]]></title>
         <id>https://openai.com/index/preserving-human-understanding</id>
         <link href="https://openai.com/index/preserving-human-understanding"/>
@@ -1485,15 +1457,6 @@ Two new plugins for Datasette Advent today:</p>
         <summary type="html"><![CDATA[We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.]]></summary>
         <author>
             <name>OpenAI News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[The company that guards your secrets just lost its own...]]></title>
-        <id>https://www.youtube.com/watch?v=JQ9DVTD6fGw</id>
-        <link href="https://www.youtube.com/watch?v=JQ9DVTD6fGw"/>
-        <updated>2026-12-11T18:08:20.000Z</updated>
-        <author>
-            <name>Fireship</name>
         </author>
     </entry>
     <entry>
@@ -1667,15 +1630,6 @@ Two new plugins for Datasette Advent today:</p>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Anthropic's mathematician is hiding his work from OpenAI...]]></title>
-        <id>https://www.youtube.com/watch?v=UiZvk0CbId4</id>
-        <link href="https://www.youtube.com/watch?v=UiZvk0CbId4"/>
-        <updated>2026-12-09T22:22:11.000Z</updated>
-        <author>
-            <name>Fireship</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm]]></title>
         <id>https://openai.com/index/violence-interventions-in-chatgpt</id>
         <link href="https://openai.com/index/violence-interventions-in-chatgpt"/>
@@ -1786,24 +1740,6 @@ Two new plugins for Datasette Advent today:</p>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[PHP's biggest defender just rebuilt his life's work in Rust...]]></title>
-        <id>https://www.youtube.com/watch?v=ICptdNWO4S0</id>
-        <link href="https://www.youtube.com/watch?v=ICptdNWO4S0"/>
-        <updated>2026-12-07T20:21:17.000Z</updated>
-        <author>
-            <name>Fireship</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[The NSA Steps In, as US Govt Grasps Seriousness of AI]]></title>
-        <id>https://www.youtube.com/watch?v=S402tNrNeg4</id>
-        <link href="https://www.youtube.com/watch?v=S402tNrNeg4"/>
-        <updated>2026-12-07T15:40:40.000Z</updated>
-        <author>
-            <name>AI Explained</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Rubrics as Privileged Information for Open-Ended Generation]]></title>
         <id>rubrics-privileged-information</id>
         <link href="https://machinelearning.apple.com/research/rubrics-privileged-information"/>
@@ -1831,15 +1767,6 @@ Two new plugins for Datasette Advent today:</p>
         <summary type="html"><![CDATA[OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.]]></summary>
         <author>
             <name>OpenAI News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[I tried Amazon's new open-weight model... can it beat China?]]></title>
-        <id>https://www.youtube.com/watch?v=jB7dhzsucMs</id>
-        <link href="https://www.youtube.com/watch?v=jB7dhzsucMs"/>
-        <updated>2026-12-04T16:48:06.000Z</updated>
-        <author>
-            <name>Fireship</name>
         </author>
     </entry>
     <entry>
@@ -1908,65 +1835,6 @@ Two new plugins for Datasette Advent today:</p>
         <link href="https://openai.com/business/customer-stories/leave-a-nest"/>
         <updated>2026-12-02T20:00:00.000Z</updated>
         <summary type="html"><![CDATA[The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.]]></summary>
-        <author>
-            <name>OpenAI News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Did AI just crack the 49 year old math that secures the internet?]]></title>
-        <id>https://www.youtube.com/watch?v=_uakNjlJ718</id>
-        <link href="https://www.youtube.com/watch?v=_uakNjlJ718"/>
-        <updated>2026-12-02T19:53:19.000Z</updated>
-        <author>
-            <name>Fireship</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Joint statement on transition to post-quantum cryptography]]></title>
-        <id>https://openai.com/index/joint-statement-post-quantum-cryptography</id>
-        <link href="https://openai.com/index/joint-statement-post-quantum-cryptography"/>
-        <updated>2026-12-02T08:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.]]></summary>
-        <author>
-            <name>OpenAI News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots]]></title>
-        <id>https://openai.com/index/expanding-our-salesforce-partnership</id>
-        <link href="https://openai.com/index/expanding-our-salesforce-partnership"/>
-        <updated>2026-12-02T01:05:00.000Z</updated>
-        <summary type="html"><![CDATA[OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.]]></summary>
-        <author>
-            <name>OpenAI News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How GoDaddy brings OpenAI Daybreak into everyday security work]]></title>
-        <id>https://openai.com/business/customer-stories/godaddy</id>
-        <link href="https://openai.com/business/customer-stories/godaddy"/>
-        <updated>2026-12-02T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.]]></summary>
-        <author>
-            <name>OpenAI News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Momentic builds software tests that adapt as products change]]></title>
-        <id>https://openai.com/business/customer-stories/momentic</id>
-        <link href="https://openai.com/business/customer-stories/momentic"/>
-        <updated>2026-12-02T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.]]></summary>
-        <author>
-            <name>OpenAI News</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Bringing dots to more people in ChatGPT]]></title>
-        <id>https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</id>
-        <link href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"/>
-        <updated>2026-12-02T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.]]></summary>
         <author>
             <name>OpenAI News</name>
         </author>
